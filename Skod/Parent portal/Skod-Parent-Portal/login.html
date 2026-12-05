@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parent Portal Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="login-page">
+    <div class="login-card">
+      <div class="school-logo">
+        <img src="../Skod-Fees-Payment\images\skod.png" alt="Skod Logo" />
+      </div>
+
+      <h1>Parent Portal</h1>
+
+      <form action="parent-dashboard.html">
+        <div class="input-group">
+          <label for="parent-id">Email / Parent ID</label>
+          <input
+            type="text"
+            id="parent-id"
+            placeholder="Enter email or parent ID"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+
+      <div style="margin-top: 20px; text-align: center">
+        <a
+          href="#"
+          style="color: #f5a623; font-weight: 600; text-decoration: none"
+        >
+          Forgot Password?
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

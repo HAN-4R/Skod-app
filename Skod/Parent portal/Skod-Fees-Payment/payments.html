@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Payment | Skod</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="payments.html" class="brand">
+        <img src="images/skod.png" alt="Skod">
+    </a>
+    <div class="topbar-right">
+        <span class="portal-label">Parent Portal</span>
+        <div class="avatar">P</div>
+    </div>
+</header>
+
+<main class="page-container">
+
+    <div class="breadcrumb">
+        Parent Portal <span>/</span> Fees <span>/</span> Make Payment
+    </div>
+
+    <section class="page-heading">
+        <div>
+            <h1>Make a Payment</h1>
+            <p>Pay your child's school fees securely.</p>
+        </div>
+        <a href="#" class="back-link">← Back to Dashboard</a>
+    </section>
+
+    <div class="payment-layout">
+
+        <section class="main-column">
+
+            <div class="card student-card">
+                <div class="student-avatar">MS</div>
+                <div class="student-details">
+                    <span class="eyebrow">PAYING FEES FOR</span>
+                    <h2>Michael Ssenyonjo</h2>
+                    <p>Admission No: ST10245</p>
+                    <p>Class: Grade 7A</p>
+                </div>
+                <span class="status-badge warning">Fees Outstanding</span>
+            </div>
+
+            <div class="card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Payment Amount</h2>
+                        <p>Enter the amount you wish to pay.</p>
+                    </div>
+                    <span class="step-number">01</span>
+                </div>
+
+                <div class="balance-panel">
+                    <span>Outstanding Balance</span>
+                    <strong>UGX 350,000</strong>
+                    <small>Academic period: Term 3 · 2027</small>
+                </div>
+
+                <form action="confirmation.html" method="get">
+
+                    <div class="form-group">
+                        <label for="amount">Amount to Pay (UGX)</label>
+                        <div class="amount-input">
+                            <span>UGX</span>
+                            <input
+                                type="number"
+                                id="amount"
+                                name="amount"
+                                min="1"
+                                max="350000"
+                                placeholder="Enter amount"
+                                required>
+                        </div>
+                        <small class="field-hint">
+                            You can pay the full balance or make a partial payment.
+                        </small>
+                    </div>
+
+                    <div class="section-heading method-heading">
+                        <div>
+                            <h2>Payment Method</h2>
+                            <p>Choose how you would like to pay.</p>
+                        </div>
+                        <span class="step-number">02</span>
+                    </div>
+
+                    <div class="method-options">
+
+                        <label class="method-option">
+                            <input type="radio" name="payment_method"
+                                   value="MTN Mobile Money" required>
+                            <span class="method-icon mtn">M</span>
+                            <span class="method-copy">
+                                <strong>MTN Mobile Money</strong>
+                                <small>Pay using your MTN number</small>
+                            </span>
+                            <span class="radio-circle"></span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="payment_method"
+                                   value="Airtel Money">
+                            <span class="method-icon airtel">A</span>
+                            <span class="method-copy">
+                                <strong>Airtel Money</strong>
+                                <small>Pay using your Airtel number</small>
+                            </span>
+                            <span class="radio-circle"></span>
+                        </label>
+
+                        <label class="method-option">
+                            <input type="radio" name="payment_method"
+                                   value="Bank Transfer">
+                            <span class="method-icon bank">B</span>
+                            <span class="method-copy">
+                                <strong>Bank Transfer</strong>
+                                <small>Transfer directly to the school</small>
+                            </span>
+                            <span class="radio-circle"></span>
+                        </label>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Mobile Money Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="e.g. 0772 000 000">
+                        <small class="field-hint">
+                            Used for Mobile Money payments. Leave blank for bank transfers.
+                        </small>
+                    </div>
+
+                    <div class="info-note">
+                        <span class="note-icon">i</span>
+                        <p>
+                            Your Mobile Money PIN will be entered privately through
+                            your payment provider's secure prompt. Skod will never
+                            ask you to enter your PIN here.
+                        </p>
+                    </div>
+
+                    <div class="bank-details">
+                        <h3>School Bank Details</h3>
+                        <p class="demo-warning">Demonstration details — replace before launch.</p>
+                        <div class="bank-row">
+                            <span>Bank</span>
+                            <strong>Stanbic Bank</strong>
+                        </div>
+                        <div class="bank-row">
+                            <span>Account Name</span>
+                            <strong>Greenfield Secondary School</strong>
+                        </div>
+                        <div class="bank-row">
+                            <span>Account Number</span>
+                            <strong>0123456789012</strong>
+                        </div>
+                        <div class="bank-row">
+                            <span>Payment Reference</span>
+                            <strong>ST10245</strong>
+                        </div>
+                        <p class="field-hint">
+                            After transferring, submit your bank transaction reference
+                            through the school's payment verification process.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Continue to Confirmation →
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+        <aside class="side-column">
+            <div class="card summary-card">
+                <h3>Payment Summary</h3>
+
+                <div class="summary-row">
+                    <span>Student</span>
+                    <strong>Michael Ssenyonjo</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Admission No.</span>
+                    <strong>ST10245</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Class</span>
+                    <strong>Grade 7A</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Academic Period</span>
+                    <strong>Term 3 · 2027</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Outstanding Balance</span>
+                    <strong>UGX 350,000</strong>
+                </div>
+            </div>
+
+            <div class="card security-card">
+                <div class="security-icon">✓</div>
+                <h3>Secure Payments</h3>
+                <p>
+                    Payment information should be processed through approved
+                    payment providers. Your PIN is never collected by Skod.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2027 Skod. All rights reserved.</p>
+    <span>School Administration Portal</span>
+</footer>
+
+</body>
+</html>

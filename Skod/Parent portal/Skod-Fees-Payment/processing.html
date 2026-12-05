@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Processing | Skod</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="payments.html" class="brand">
+        <img src="images/skod.png" alt="Skod">
+    </a>
+    <div class="topbar-right">
+        <span class="portal-label">Parent Portal</span>
+        <div class="avatar">P</div>
+    </div>
+</header>
+
+<main class="page-container narrow-container">
+
+    <div class="breadcrumb">
+        Parent Portal <span>/</span> Fees <span>/</span> Payment Status
+    </div>
+
+    <section class="card processing-card">
+
+        <div class="processing-animation">
+            <div class="processing-ring"></div>
+            <span>...</span>
+        </div>
+
+        <span class="status-badge pending">Payment Pending</span>
+
+        <h1>Payment Being Processed</h1>
+
+        <p class="processing-description">
+            Your payment request is awaiting confirmation.
+            Please follow the instructions from your payment provider.
+        </p>
+
+        <div class="amount-highlight">
+            <span>Payment Amount</span>
+            <strong>UGX 350,000</strong>
+        </div>
+
+        <div class="review-section">
+            <h3>Payment Details</h3>
+
+            <div class="review-row">
+                <span>Student</span>
+                <strong>Michael Ssenyonjo</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Admission Number</span>
+                <strong>ST10245</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Payment Method</span>
+                <strong>MTN Mobile Money</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Transaction Status</span>
+                <strong class="text-warning">Awaiting Provider</strong>
+            </div>
+        </div>
+
+        <div class="info-note">
+            <span class="note-icon">i</span>
+            <p>
+                Do not repeat the payment while this request is pending.
+                If you receive a Mobile Money prompt, follow your provider's
+                instructions. Never share your PIN with anyone.
+            </p>
+        </div>
+
+        <div class="processing-steps">
+            <div class="processing-step done">
+                <span>✓</span>
+                <div>
+                    <strong>Payment request submitted</strong>
+                    <small>Your request has been initiated.</small>
+                </div>
+            </div>
+
+            <div class="processing-step current">
+                <span>2</span>
+                <div>
+                    <strong>Awaiting payment confirmation</strong>
+                    <small>Waiting for the provider's response.</small>
+                </div>
+            </div>
+
+            <div class="processing-step">
+                <span>3</span>
+                <div>
+                    <strong>School account updated</strong>
+                    <small>Only after successful verification.</small>
+                </div>
+            </div>
+        </div>
+
+        <a href="#" class="btn btn-secondary btn-full">
+            Return to Parent Dashboard
+        </a>
+
+        <p class="demo-warning centered">
+            Demo status only. This page does not contact a payment provider.
+        </p>
+
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2027 Skod. All rights reserved.</p>
+    <span>School Administration Portal</span>
+</footer>
+
+</body>
+</html>

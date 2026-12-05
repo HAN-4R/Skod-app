@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt | Skod</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="payments.html" class="brand">
+        <img src="images/skod.png" alt="Skod">
+    </a>
+    <div class="topbar-right">
+        <span class="portal-label">Parent Portal</span>
+        <div class="avatar">P</div>
+    </div>
+</header>
+
+<main class="page-container narrow-container">
+
+    <div class="breadcrumb">
+        Parent Portal <span>/</span> Fees <span>/</span> Receipt
+    </div>
+
+    <section class="card receipt-card">
+
+        <div class="success-icon">✓</div>
+
+        <span class="status-badge success">Payment Verified</span>
+
+        <h1>Payment Successful!</h1>
+        <p class="success-description">
+            Your payment has been verified and recorded.
+        </p>
+
+        <div class="receipt-amount">
+            <span>Amount Paid</span>
+            <strong>UGX 350,000</strong>
+        </div>
+
+        <div class="receipt-content">
+
+            <div class="receipt-brand">
+                <img src="images/skod.png" alt="Skod">
+                <div>
+                    <strong>Greenfield Secondary School</strong>
+                    <small>Official Fees Payment Receipt</small>
+                </div>
+            </div>
+
+            <div class="receipt-reference">
+                <div>
+                    <span>Receipt Number</span>
+                    <strong>SKD-2027-000001</strong>
+                </div>
+                <div>
+                    <span>Payment Date</span>
+                    <strong>23 November 2026</strong>
+                </div>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <h3>Student Details</h3>
+
+            <div class="review-row">
+                <span>Student Name</span>
+                <strong>Michael Ssenyonjo</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Admission Number</span>
+                <strong>ST10245</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Class</span>
+                <strong>Grade 7A</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Academic Period</span>
+                <strong>Term 3 · 2027</strong>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <h3>Transaction Details</h3>
+
+            <div class="review-row">
+                <span>Payment Method</span>
+                <strong>MTN Mobile Money</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Transaction Reference</span>
+                <strong>DEMO-MTN-123456</strong>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <h3>Fees Account Summary</h3>
+
+            <div class="review-row">
+                <span>Previous Balance</span>
+                <strong>UGX 350,000</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Amount Paid</span>
+                <strong class="text-success">− UGX 350,000</strong>
+            </div>
+
+            <div class="remaining-balance">
+                <span>Remaining Balance</span>
+                <strong>UGX 0</strong>
+            </div>
+
+            <div class="clearance-status">
+                <span>✓</span>
+                <div>
+                    <strong>Fees Fully Cleared</strong>
+                    <small>There is no outstanding balance for this account.</small>
+                </div>
+            </div>
+
+            <p class="receipt-thankyou">
+                Thank you for making your payment.
+            </p>
+
+            <p class="demo-warning centered">
+                Sample receipt only. Replace all sample details with verified transaction data.
+            </p>
+
+        </div>
+
+        <div class="button-group receipt-actions">
+            <button class="btn btn-primary" onclick="window.print()">
+                Print Receipt
+            </button>
+            <a href="#" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2027 Skod. All rights reserved.</p>
+    <span>School Administration Portal</span>
+</footer>
+
+</body>
+</html>

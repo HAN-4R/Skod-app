@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skod | Nurse workspace</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <button class="btn btn-soft mobile-menu" id="menuBtn">☰</button
+        ><a class="brand"
+          ><img
+            alt="Skod"
+            src="skod.png" />
+      </div>
+      <div class="topright">
+        <span class="role">School Health · Nurse workspace</span>
+        <div class="avatar">N</div>
+        <div>
+          <strong style="font-size: 11px">Nurse account</strong>
+          <div class="role">Shared shift workspace</div>
+        </div>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-label">NURSE WORKSPACE</div>
+        <button class="nav active" data-view="overview">
+          <span class="ico">▦</span> Overview
+        </button>
+        <button class="nav" data-view="visit">
+          <span class="ico">＋</span> Student visit
+        </button>
+        <button class="nav" data-view="profiles">
+          <span class="ico">♙</span> Student sick profiles
+        </button>
+        <button class="nav" data-view="activity">
+          <span class="ico">☷</span> Shift handover
+        </button>
+        <div class="sidebar-foot">
+          <strong>Skod Health</strong><br />Shared nurse workspace. Sample
+          records in this prototype are stored in this browser.
+        </div>
+      </aside>
+      <main>
+        <section class="view active" id="overview">
+          <div class="pagehead">
+            <div>
+              <div class="eyebrow">SCHOOL HEALTH</div>
+              <h1>Nurse dashboard</h1>
+              <p class="sub">Find a student and manage their sickbay visit.</p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <span class="date-chip" id="today"></span
+              ><button class="btn btn-primary" onclick="go('visit')">
+                ＋ Student visit
+              </button>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-label">
+                Needs attention <span class="stat-icon">⚑</span>
+              </div>
+              <strong id="statAttention">0</strong
+              ><small>Active student follow-ups flagged</small>
+            </div>
+            <div class="stat">
+              <div class="stat-label">
+                Completed treatments <span class="stat-icon">✓</span>
+              </div>
+              <strong id="statCompleted">0</strong
+              ><small>Awaiting nurse review or removal</small>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Find a student</h2>
+                    <p>
+                      Search by name. Select ongoing treatment only to narrow
+                      the lookup.
+                    </p>
+                  </div>
+                </div>
+                <div class="searchline">
+                  <div class="search">
+                    <input
+                      id="homeSearch"
+                      placeholder="Type a few letters of the student's name…"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <label class="filtercheck"
+                    ><input type="checkbox" id="homeOngoing" /> Ongoing
+                    treatment only</label
+                  >
+                </div>
+                <div class="results" id="homeResults"></div>
+                <div class="hint">
+                  Matching results include student ID, name, age and class.
+                  Ongoing treatment details appear only after you select a
+                  student.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Student visit workflow</h2>
+                    <p>One student at a time, with a clear handover trail.</p>
+                  </div>
+                </div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <p>
+                    <strong>Search and identify the student</strong><br /><small
+                      >Confirm the student's ID, age and class before recording
+                      a visit.</small
+                    >
+                  </p>
+                </div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <p>
+                    <strong>Review their ongoing treatment, if any</strong
+                    ><br /><small
+                      >Existing treatment is shown only inside the selected
+                      student's visit.</small
+                    >
+                  </p>
+                </div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <p>
+                    <strong>Record sickness, visit dose and follow-up</strong
+                    ><br /><small
+                      >Group sicknesses for a single visit dose where
+                      appropriate.</small
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>Recent shift updates</h2>
+                    <p>Notes and actions left by nurses.</p>
+                  </div>
+                  <button class="btn btn-soft btn-sm" onclick="go('activity')">
+                    View all
+                  </button>
+                </div>
+                <div id="recentActivity"></div>
+              </div>
+              <div class="notice amber">
+                <strong>Seven-day sickbay cleanup</strong><br />Uncompleted and
+                completed sickbay profiles are intended to be cleared from the
+                active sickbay records after 7 days. This automatic rule will
+                run on the backend; it is not simulated by this browser
+                prototype.
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="visit">
+          <div class="pagehead">
+            <div>
+              <div class="eyebrow">SICKBAY WORKFLOW</div>
+              <h1>Student visit</h1>
+              <p class="sub">
+                Select a student to view their existing treatment or start a new
+                one.
+              </p>
+            </div>
+            <button class="btn btn-soft" onclick="go('overview')">
+              ← Overview
+            </button>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>1. Select student</h2>
+                  <p>Ask whether the student is already receiving treatment.</p>
+                </div>
+              </div>
+              <label
+                class="filtercheck"
+                style="width: max-content; margin-bottom: 12px"
+                ><input type="checkbox" id="visitOngoing" /> Student has ongoing
+                treatment</label
+              >
+              <div class="search">
+                <input
+                  id="visitSearch"
+                  placeholder="Search student name…"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="results show" id="visitResults">
+                <div class="empty">
+                  <strong>Search for a student</strong>Student ID, name, age and
+                  class will appear in the results.
+                </div>
+              </div>
+              <div id="selectedStudent"></div>
+              <div id="studentWorkspace" style="display: none">
+                <div class="card-head" style="margin: 20px 0 10px">
+                  <div>
+                    <h2>2. Student's ongoing treatment</h2>
+                    <p>
+                      Only this selected student's active sickbay treatment is
+                      displayed here.
+                    </p>
+                  </div>
+                </div>
+                <div id="studentCases"></div>
+                <div class="card-head" style="margin: 20px 0 10px">
+                  <div>
+                    <h2 id="treatmentHeading">
+                      3. Record a sickness / treatment
+                    </h2>
+                    <p>
+                      Group related sicknesses into one visit-dose record when
+                      appropriate.
+                    </p>
+                  </div>
+                </div>
+                <div id="treatmentForm">
+                  <div class="field">
+                    <label>Sickness or sicknesses</label>
+                    <div class="chips" id="illnessChips"></div>
+                    <div class="hint">
+                      Select one or more sicknesses that are being treated
+                      together.
+                    </div>
+                    <div
+                      class="field"
+                      id="customSicknessWrap"
+                      style="display: none; margin-top: 10px"
+                    >
+                      <label>Other sickness name</label
+                      ><input
+                        id="customSicknessName"
+                        placeholder="Enter sickness name"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="field-grid">
+                    <div class="field">
+                      <label>Total expected doses / visits</label
+                      ><input
+                        type="number"
+                        id="totalDoses"
+                        min="1"
+                        max="50"
+                        placeholder="e.g. 3"
+                      />
+                    </div>
+                    <div class="field">
+                      <label>Expected return / next visit</label
+                      ><select id="returnTime">
+                        <option value="">Select school-time event</option>
+                        <option>Prep</option>
+                        <option>After preps</option>
+                        <option>At break</option>
+                        <option>After break</option>
+                        <option>At lunch</option>
+                        <option>After lunch</option>
+                        <option>After lessons</option>
+                        <option>After supper</option>
+                        <option>During evening preps</option>
+                        <option>After evening preps</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Follow-up</label>
+                    <div class="choice-row">
+                      <label class="choice"
+                        ><input
+                          type="radio"
+                          name="priority"
+                          value="routine"
+                          checked
+                        />
+                        Routine (normal)</label
+                      ><label class="choice"
+                        ><input
+                          type="radio"
+                          name="priority"
+                          value="attention"
+                        />
+                        Needs attention</label
+                      >
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label
+                      >Nurse comment
+                      <span
+                        id="commentStar"
+                        style="color: var(--red); display: none"
+                        >*</span
+                      ></label
+                    ><textarea
+                      id="comment"
+                      placeholder="Add a handover note for the next nurse…"
+                    ></textarea>
+                    <div class="hint" id="commentHelp">
+                      Optional for routine follow-up. Required when Needs
+                      attention is selected.
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-block" id="saveTreatment">
+                    Save treatment record
+                  </button>
+                </div>
+                <div
+                  class="first-dose-panel"
+                  id="firstDosePanel"
+                  style="display: none"
+                >
+                  <div>
+                    <strong>First visit dose</strong>
+                    <p>
+                      Record the dose after it has been given to the student.
+                    </p>
+                  </div>
+                  <button class="btn btn-green" id="firstDoseButton">
+                    ✓ Take first dose
+                  </button>
+                </div>
+                <div class="visit-actions">
+                  <button
+                    class="btn btn-soft"
+                    onclick="openProfile(selectedId)"
+                  >
+                    View full student sick profile</button
+                  ><button class="btn btn-soft" onclick="resetStudent()">
+                    ↻ Work on another student
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card">
+                <h3>Visit and return timing</h3>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <p>
+                    <strong>Time a visit dose is recorded</strong><br /><small
+                      >Each dose action records the current date and time
+                      automatically.</small
+                    >
+                  </p>
+                </div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <p>
+                    <strong>Expected return time</strong><br /><small
+                      >Select the school event. The backend will map it to the
+                      school's configured time range.</small
+                    >
+                  </p>
+                </div>
+                <div class="activity">
+                  <span class="dot"></span>
+                  <p>
+                    <strong>Class-time protection</strong><br /><small
+                      >Normal visits should be scheduled outside lessons;
+                      emergencies are handled separately.</small
+                    >
+                  </p>
+                </div>
+              </div>
+              <div class="notice">
+                <strong>Shared shift account</strong><br />Nurses will see
+                treatment updates and comments left by other shifts once
+                connected to the shared backend. This prototype displays a local
+                activity timeline.
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="profiles">
+          <div class="pagehead">
+            <div>
+              <div class="eyebrow">STUDENT RECORDS</div>
+              <h1>Student sick profiles</h1>
+              <p class="sub">
+                Open an individual student's sickbay history and current
+                treatment.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="search">
+              <input
+                id="profileSearch"
+                placeholder="Search student name or ID…"
+              />
+            </div>
+            <div id="profileList" style="margin-top: 14px"></div>
+          </div>
+        </section>
+        <section class="view" id="activity">
+          <div class="pagehead">
+            <div>
+              <div class="eyebrow">NURSE HANDOVER</div>
+              <h1>Shift activity</h1>
+              <p class="sub">
+                A shared record of visits, doses and handover comments.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Activity timeline</h2>
+                <p>Updates recorded in this prototype.</p>
+              </div>
+            </div>
+            <div id="activityList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div
+      class="modal-bg"
+      id="modalBg"
+      onclick="if (event.target === this) closeModal();"
+    >
+      <div class="modal">
+        <div class="modal-head">
+          <h2 id="modalTitle">Student profile</h2>
+          <button class="close" onclick="closeModal()">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="script.js" defer></script>
+  </body>
+</html>

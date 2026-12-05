@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parent Portal Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+
+      <div class="topbar">
+        <div>
+          <div class="school-name">
+            <img src="../Skod-Fees-Payment\images\skod.png" alt="Skod Logo" />
+            Greenfield Secondary School
+          </div>
+
+          <small> Welcome Back, Sarah Namusisi • 2 Children Enrolled </small>
+        </div>
+
+        <div class="topbar-actions">
+          <select class="child-selector">
+            <option selected>Michael Ssenyonjo - Grade 7A</option>
+
+            <option>Mary Ssenyonjo - Grade 4B</option>
+          </select>
+
+          <button class="logout">Logout</button>
+        </div>
+      </div>
+
+      <!-- CHILD OVERVIEW -->
+
+      <div class="profile-card">
+        <img
+          src="https://via.placeholder.com/200"
+          alt="Student Photo"
+          class="student-photo"
+        />
+
+        <div>
+          <div class="student-name">Michael Ssenyonjo</div>
+
+          <div class="student-info">Student ID: ST10245</div>
+
+          <div class="student-info">Grade 7A</div>
+
+          <div class="student-info">Blue House</div>
+        </div>
+      </div>
+
+      <!-- FEES SUMMARY HERO -->
+
+      <div class="card fees-banner">
+        <div class="fees-content">
+          <div>
+            <h2>School Fees Reminder</h2>
+
+            <p>
+              Outstanding balance:
+              <strong>UGX 350,000</strong>
+            </p>
+
+            <p>Payment due before 30 November 2027</p>
+          </div>
+
+          <div>
+            <a href="payments.html">
+              <button class="login-btn">View & Pay Fees</button>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- USE THIS BLOCK INSTEAD WHEN FEES ARE CLEARED -->
+
+      <!--
+
+    <div class="card fees-banner success-banner">
+
+        <h2>
+            ✅ Thank You
+        </h2>
+
+        <p>
+            School fees for this learner have been fully paid.
+        </p>
+
+        <p>
+            Thank you for supporting your child’s education.
+        </p>
+
+    </div>
+
+    -->
+
+      <!-- QUICK ACCESS -->
+
+      <div class="card">
+        <div class="section-header">
+          <h3>Quick Access</h3>
+        </div>
+
+        <a href="student-portal.html">
+          <button class="action-btn">📘 Student Academics</button>
+        </a>
+      </div>
+
+
+      <div class="card">
+        <div class="section-header">
+          <h3>Notifications & Alerts</h3>
+
+          <select class="report-selector">
+            <option selected>All Notifications</option>
+
+            <option>Unread</option>
+
+            <option>Read</option>
+
+            <option>Archived</option>
+          </select>
+        </div>
+
+        <div class="notification">
+          📢 Mid-Term Reports Published
+
+          <span class="status unread"> Unread </span>
+        </div>
+
+        <div class="notification">
+          🚨 Emergency School Notice
+
+          <span class="status unread"> Unread </span>
+        </div>
+
+        <div class="notification">
+          📄 New School Circular Available
+
+          <span class="status unread"> Unread </span>
+        </div>
+
+        <div class="notification">
+          📝 Examination Update Released
+
+          <span class="status read"> Read </span>
+        </div>
+
+        <div class="notification">
+          📅 Parent Information Bulletin
+
+          <span class="status archived"> Archived </span>
+        </div>
+      </div>
+    </div>
+
+
+  </body>
+</html>

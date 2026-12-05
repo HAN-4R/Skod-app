@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+
+        <div class="school-name">
+            🎓 Greenfield Secondary School
+        </div>
+
+        <button class="logout">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- STUDENT PROFILE -->
+
+    <div class="profile-card">
+
+        <img
+        src="https://via.placeholder.com/200"
+        alt="Student Photo"
+        class="student-photo">
+
+        <div>
+
+            <div class="student-name">
+                Sarah Johnson
+            </div>
+
+            <div class="student-info">
+                Student ID: ST10245
+            </div>
+
+            <div class="student-info">
+                Grade 8 • Stream A
+            </div>
+
+            <div class="student-info">
+                Academic Year 2026
+            </div>
+
+            <div class="student-info">
+                Nile House
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY STATS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Attendance</p>
+            <h2>94%</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Overall Average</p>
+            <h2>81%</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Class Position</p>
+            <h2>7 / 120</h2>
+
+            <div class="position-change decline">
+                ▼ Down 2 places from previous exam
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <p>Stream Position</p>
+            <h2>3 / 42</h2>
+
+            <div class="position-change improve">
+                ▲ Up 1 place from previous exam
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <p>Conduct</p>
+            <h2>A</h2>
+        </div>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS + REPORTS -->
+
+    <div class="dashboard-grid">
+
+        <!-- LEFT SIDE -->
+
+        <div class="card">
+
+            <h3>Notifications</h3>
+
+            <div class="notification">
+                Mid-Term report cards have been published.
+            </div>
+
+            <div class="notification">
+                Parent-Teacher Conference scheduled for Friday.
+            </div>
+
+            <div class="notification">
+                School Science Fair begins next Monday.
+            </div>
+
+            <div class="notification">
+                Attendance exceeds school target. Keep it up!
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="card">
+
+            <h3>Academic Reports</h3>
+
+            <select class="report-selector">
+
+                <option>Term 1 Report</option>
+                <option>Term 2 Report</option>
+                <option selected>Term 3 Report</option>
+                <option>Annual Report</option>
+
+            </select>
+
+
+            <div class="subject-table-wrapper">
+
+                <table class="subject-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Grade</th>
+                            <th>Stream Position</th>
+                            <th>Variance<br><small>From Previous Exam</small></th>
+                            <th>Comment</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>85%</td>
+                            <td>A</td>
+                            <td>2 / 42</td>
+                            <td class="positive">+5%</td>
+                            <td>
+                                <span class="remark outstanding">
+                                    OUTSTANDING
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>English</td>
+                            <td>74%</td>
+                            <td>B</td>
+                            <td>11 / 42</td>
+                            <td class="negative">-2%</td>
+                            <td>
+                                <span class="remark good">
+                                    GOOD
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Science</td>
+                            <td>92%</td>
+                            <td>A+</td>
+                            <td>1 / 42</td>
+                            <td class="positive">+7%</td>
+                            <td>
+                                <span class="remark outstanding">
+                                    OUTSTANDING
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>ICT</td>
+                            <td>81%</td>
+                            <td>A</td>
+                            <td>4 / 42</td>
+                            <td class="positive">+3%</td>
+                            <td>
+                                <span class="remark excellent">
+                                    EXCELLENT
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>History</td>
+                            <td>78%</td>
+                            <td>B+</td>
+                            <td>8 / 42</td>
+                            <td class="neutral">0%</td>
+                            <td>
+                                <span class="remark good">
+                                    GOOD
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Geography</td>
+                            <td>68%</td>
+                            <td>C</td>
+                            <td>19 / 42</td>
+                            <td class="negative">-4%</td>
+                            <td>
+                                <span class="remark improve-comment">
+                                    IMPROVE
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr class="average-row">
+
+                            <td>
+                                <strong>AVERAGE</strong>
+                            </td>
+
+                            <td>
+                                <strong>81%</strong>
+                            </td>
+
+                            <td>
+                                <strong>A</strong>
+                            </td>
+
+                            <td>
+                                <strong>3 / 42</strong>
+                            </td>
+
+                            <td class="positive">
+                                <strong>+3%</strong>
+                            </td>
+
+                            <td>
+                                <span class="remark excellent">
+                                    EXCELLENT
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- OVERALL PERFORMANCE TREND -->
+
+    <div class="card chart-section">
+
+        <h3>Overall Performance Trend</h3>
+
+        <p>
+            Average score over the last three examinations
+        </p>
+
+        <div class="performance-chart">
+
+            <div class="bar-wrapper">
+
+                <div class="bar exam1"></div>
+
+                <div class="bar-label">
+                    Exam 1<br>
+                    73%
+                </div>
+
+            </div>
+
+            <div class="bar-wrapper">
+
+                <div class="bar exam2"></div>
+
+                <div class="bar-label">
+                    Exam 2<br>
+                    78%
+                </div>
+
+            </div>
+
+            <div class="bar-wrapper">
+
+                <div class="bar exam3"></div>
+
+                <div class="bar-label">
+                    Exam 3<br>
+                    81%
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SUBJECT PERFORMANCE LINE GRAPH -->
+
+    <div class="card chart-section">
+
+        <h3>Subject Performance Analysis</h3>
+
+        <p>
+            Current examination performance across all subjects
+        </p>
+
+        <svg
+        class="subject-chart"
+        viewBox="0 0 900 400">
+
+            <!-- GRID -->
+
+            <line x1="60" y1="320" x2="840" y2="320" />
+            <line x1="60" y1="250" x2="840" y2="250" />
+            <line x1="60" y1="180" x2="840" y2="180" />
+            <line x1="60" y1="110" x2="840" y2="110" />
+            <line x1="60" y1="40" x2="840" y2="40" />
+
+            <!-- SUBJECT LINE -->
+
+            <polyline
+            points="
+            100,125
+            220,180
+            340,90
+            460,150
+            580,115
+            700,210
+            "
+            />
+
+            <!-- DATA POINTS -->
+
+            <circle cx="100" cy="125" r="8"/>
+            <circle cx="220" cy="180" r="8"/>
+            <circle cx="340" cy="90" r="8"/>
+            <circle cx="460" cy="150" r="8"/>
+            <circle cx="580" cy="115" r="8"/>
+            <circle cx="700" cy="210" r="8"/>
+
+            <!-- VALUES -->
+
+            <text x="88" y="108">85%</text>
+            <text x="208" y="163">74%</text>
+            <text x="328" y="73">92%</text>
+            <text x="448" y="133">81%</text>
+            <text x="568" y="98">78%</text>
+            <text x="688" y="193">68%</text>
+
+            <!-- SUBJECTS -->
+
+            <text x="65" y="360">Math</text>
+            <text x="190" y="360">English</text>
+            <text x="320" y="360">Science</text>
+            <text x="450" y="360">ICT</text>
+            <text x="560" y="360">History</text>
+            <text x="675" y="360">Geography</text>
+
+        </svg>
+
+    </div>
+
+
+
+    <!-- COMMENTS -->
+
+    <div class="card">
+
+        <h3>Teacher Comments & Recommendations</h3>
+
+        <div class="comment-box">
+
+            <strong>
+                Class Teacher
+            </strong>
+
+            <p>
+                Sarah consistently demonstrates responsibility,
+                leadership and active participation in class.
+                She completes assignments on time and maintains
+                excellent attendance. Her overall performance has
+                continued to improve and she remains among the
+                best-performing learners in her stream.
+            </p>
+
+        </div>
+
+        <div class="comment-box">
+
+            <strong>
+                Science Teacher
+            </strong>
+
+            <p>
+                Outstanding analytical and practical skills.
+                Continue participating in STEM projects and
+                science fairs. Excellent improvement has been
+                observed from the previous assessment.
+            </p>
+
+        </div>
+
+        <div class="comment-box">
+
+            <strong>
+                English Teacher
+            </strong>
+
+            <p>
+                Reading comprehension remains strong.
+                More focus should be given to grammar,
+                essay structure, and vocabulary development
+                to achieve distinction level.
+            </p>
+
+        </div>
+
+        <div class="footer-info">
+
+            <strong>
+                School Recommendation:
+            </strong>
+
+            <ul style="padding-left:20px;margin-top:10px;">
+
+                <li>
+                    Maintain attendance above 95%.
+                </li>
+
+                <li>
+                    Join the Debate Club.
+                </li>
+
+                <li>
+                    Continue advanced science projects.
+                </li>
+
+                <li>
+                    Read at least 2 books every month.
+                </li>
+
+                <li>
+                    Maintain top 5 stream position.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

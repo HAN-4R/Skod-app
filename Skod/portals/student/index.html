@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5a623" />
+
+    <title>Skod | Student Academic Report</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../../shared/skod-shared.css"></head>
+
+  <body>
+    <div class="page-shell">
+      <!-- TOP NAVIGATION -->
+      <header class="topbar">
+        <a class="brand" href="../../index.html" aria-label="Skod home">
+          <span class="logo-s">S</span><span class="logo-k">k</span
+          ><span class="logo-o">o</span><span class="logo-d">d</span>
+        </a>
+
+        <div class="portal-label">STUDENT PORTAL</div>
+      </header>
+
+      <main>
+        <!-- SCHOOL HEADING -->
+        <section class="school-heading">
+          <div class="school-identity">
+            <!-- School badge -->
+            <div class="school-badge" aria-label="School badge">
+              <div class="badge-inner">
+                <span class="badge-initials">GSS</span>
+                <span class="badge-caption">GREENFIELD</span>
+              </div>
+            </div>
+
+            <div class="school-title">
+              <p class="eyebrow">ACADEMIC REPORT</p>
+              <h1 id="schoolName">Greenfield Secondary School</h1>
+              <p class="school-subtitle">Student academic performance report</p>
+            </div>
+          </div>
+
+          <div class="academic-year">
+            <span>ACADEMIC YEAR</span>
+            <strong id="academicYear">2026</strong>
+          </div>
+        </section>
+
+        <!-- STUDENT INFORMATION -->
+        <section class="student-summary panel">
+          <div class="student-photo-wrap">
+            <img
+              id="studentPhoto"
+              src="https://placehold.co/160x160/f5f7fb/718096?text=Student"
+              alt="Student photograph"
+            />
+          </div>
+
+          <div class="student-details">
+            <h2 id="studentName">Michael Ssenyonjo</h2>
+
+            <div class="student-meta">
+              <div>
+                <span>Student ID</span>
+                <strong id="studentId">GSS/2026/0142</strong>
+              </div>
+
+              <div>
+                <span>Class</span>
+                <strong id="studentClass">S.2</strong>
+              </div>
+
+              <div>
+                <span>Stream</span>
+                <strong id="studentStream">East</strong>
+              </div>
+
+              <div>
+                <span>House</span>
+                <strong id="studentHouse">Blue House</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACADEMIC REPORT CARD -->
+        <section class="report-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR RESULTS</p>
+              <h2>Academic report card</h2>
+            </div>
+
+            <div class="report-selector">
+              <label for="reportSelect">Select examination report</label>
+              <select id="reportSelect"></select>
+            </div>
+          </div>
+
+          <article class="report-card">
+            <div class="report-top-accent"></div>
+
+            <div class="report-card-header">
+              <div class="report-heading-content">
+                <div class="report-icon">
+                  <span>R</span>
+                </div>
+
+                <div>
+                  <span class="report-tag">OFFICIAL ACADEMIC REPORT</span>
+                  <h2 id="reportTitle">End of Term Examination</h2>
+                  <p id="reportPeriod">Term 3 · 2026</p>
+                </div>
+              </div>
+
+              <div class="report-status">
+                <span class="status-dot"></span>
+                <span>Report available</span>
+              </div>
+            </div>
+
+            <!-- PERFORMANCE SUMMARY -->
+            <div class="report-overview">
+              <div class="overview-item">
+                <div class="overview-icon attendance-icon">A</div>
+                <span>Attendance</span>
+                <strong id="attendanceValue">92%</strong>
+                <small id="attendanceDetail">46 of 50 school days</small>
+              </div>
+
+              <div class="overview-item highlight-overview">
+                <div class="overview-icon average-icon">%</div>
+                <span>Overall average</span>
+                <strong id="averageValue">78%</strong>
+                <small id="averageGrade">Grade: B</small>
+              </div>
+
+              <div class="overview-item">
+                <div class="overview-icon class-icon">C</div>
+                <span>Class position</span>
+                <strong id="classPosition">8th / 64</strong>
+                <small id="classVariance" class="variance positive"
+                  >↑ Up 2 places</small
+                >
+              </div>
+
+              <div class="overview-item">
+                <div class="overview-icon stream-icon">S</div>
+                <span>Stream position</span>
+                <strong id="streamPosition">3rd / 32</strong>
+                <small id="streamVariance" class="variance negative"
+                  >↓ Down 1 place</small
+                >
+              </div>
+            </div>
+
+            <!-- SUBJECT RESULTS -->
+            <div class="subjects-heading">
+              <div>
+                <span class="eyebrow">ACADEMIC BREAKDOWN</span>
+                <h3>Subject performance</h3>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="subject-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                    <th>Stream position</th>
+                    <th>Variance</th>
+                    <th>Comment</th>
+                  </tr>
+                </thead>
+
+                <tbody id="subjectRows"></tbody>
+              </table>
+            </div>
+
+            <!-- REPORT FOOTER -->
+            <div class="report-card-footer">
+              <div class="generated-through">
+                <span>Generated through</span>
+                <span class="footer-logo" aria-label="Skod">
+                  <span class="logo-s">S</span><span class="logo-k">k</span
+                  ><span class="logo-o">o</span><span class="logo-d">d</span>
+                </span>
+              </div>
+
+              <span id="reportGenerated"
+                >Report generated: 13 December 2026</span
+              >
+            </div>
+          </article>
+        </section>
+
+        <!-- OVERALL PERFORMANCE BAR GRAPH -->
+        <section class="analytics-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PROGRESS OVER TIME</p>
+              <h2>Overall performance trend</h2>
+              <p class="section-description">
+                Compare your overall average across the last three examinations.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel chart-panel">
+            <div class="chart-heading">
+              <div>
+                <h3>Examination averages</h3>
+                <p>Your overall academic performance.</p>
+              </div>
+
+              <span class="chart-unit">AVERAGE (%)</span>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="overallTrendChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- SELECTED EXAM SUBJECT LINE GRAPH -->
+        
+
+        <!-- NOTIFICATIONS -->
+        <section class="notifications-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">IMPORTANT UPDATES</p>
+              <h2>Notifications</h2>
+              <p class="section-description">
+                Messages and updates related to your academic progress.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel notification-list" id="notificationsList"></div>
+        </section>
+      </main>
+</div>
+
+    <script src="app.js"></script>
+  <script src="../../shared/skod-shared.js"></script></body>
+</html>

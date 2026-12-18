@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#f5f7fb" name="theme-color"/>
+<meta content="Skod School Management System - Director of Studies Portal" name="description"/>
+<title>Skod | Director of Studies</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="dos.css" rel="stylesheet"/>
+<link href="../../shared/skod-shared.css" rel="stylesheet"/></head>
+<body>
+<!-- MOBILE OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-brand">
+<img alt="Skod logo" class="logo" src="skod-logo.png"/>
+<div class="brand-text">
+<strong>Skod</strong>
+<span>School Management</span>
+</div>
+<button aria-label="Close menu" class="sidebar-close" id="sidebarClose">
+                ×
+            </button>
+</div>
+<div class="school-details">
+<div class="school-avatar">G</div>
+<div>
+<strong>Greenfield Secondary</strong>
+<span>Director of Studies</span>
+</div>
+</div>
+<nav class="sidebar-nav">
+<p class="nav-heading">MAIN MENU</p>
+<button class="nav-link active" data-section="dashboard">
+<span class="nav-icon">▦</span>
+<span>Dashboard</span>
+</button>
+<button class="nav-link" data-section="teachers">
+<span class="nav-icon">♙</span>
+<span>Teachers</span>
+</button>
+<button class="nav-link" data-section="performance">
+<span class="nav-icon">▤</span>
+<span>Academic Performance</span>
+</button>
+<button class="nav-link" data-section="approvals">
+<span class="nav-icon">✓</span>
+<span>Approve Marks</span>
+<span class="nav-count" id="pendingApprovalCount">0</span>
+</button>
+<p class="nav-heading">ACADEMIC MANAGEMENT</p>
+<button class="nav-link" data-section="timetable">
+<span class="nav-icon">▦</span>
+<span>School Timetable</span>
+</button>
+<button class="nav-link" data-section="syllabus">
+<span class="nav-icon">▧</span>
+<span>Syllabus Tracking</span>
+</button>
+<button class="nav-link" data-section="reports">
+<span class="nav-icon">▥</span>
+<span>Academic Reports</span>
+</button>
+<p class="nav-heading">COMMUNICATION</p>
+<button class="nav-link" data-section="announcements">
+<span class="nav-icon">▣</span>
+<span>Announcements</span>
+</button>
+</nav>
+<div class="sidebar-footer">
+<div class="user-avatar">DOS</div>
+<div class="user-info">
+<strong>Director of Studies</strong>
+<span>School Administrator</span>
+</div>
+<button aria-label="Logout" class="logout-button" id="logoutButton">
+                ↗
+            </button>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="main-content">
+<!-- TOP BAR -->
+<header class="topbar">
+<div class="topbar-left">
+<button aria-label="Open menu" class="menu-toggle" id="menuToggle">
+                    ☰
+                </button>
+<button class="back-button" id="backButton" type="button">
+                    ← Back
+                </button>
+<div class="page-heading">
+<h1 id="pageTitle">Dashboard</h1>
+<p id="pageSubtitle">Academic administration and school performance</p>
+</div>
+</div>
+<div class="topbar-right">
+<div class="academic-year">
+<span>Academic Year</span>
+<strong id="currentAcademicYear">2026</strong>
+</div>
+<div class="topbar-profile">
+<div class="profile-avatar">D</div>
+<div>
+<strong>Director of Studies</strong>
+<span>Greenfield Secondary</span>
+</div>
+</div>
+</div>
+</header>
+<!-- PAGE CONTENT -->
+<div class="content-wrapper">
+<!-- DASHBOARD -->
+<section class="page-section active" id="dashboard">
+<div class="welcome-section">
+<div>
+<h2>Welcome to the DOS Portal</h2>
+<p>Manage academic activities, monitor performance and coordinate teaching.</p>
+</div>
+<div class="welcome-date" id="dashboardDate"></div>
+</div>
+<div class="stats-grid">
+<article class="stat-card">
+<div class="stat-icon orange">♙</div>
+<div>
+<span>Total Teachers</span>
+<h3 id="totalTeachers">0</h3>
+<small>Registered teaching staff</small>
+</div>
+</article>
+<article class="stat-card">
+<div class="stat-icon green">✓</div>
+<div>
+<span>Approved Marks</span>
+<h3 id="approvedMarks">0</h3>
+<small>Submitted and approved</small>
+</div>
+</article>
+<article class="stat-card">
+<div class="stat-icon blue">▤</div>
+<div>
+<span>Pending Approval</span>
+<h3 id="pendingMarks">0</h3>
+<small>Awaiting verification</small>
+</div>
+</article>
+<article class="stat-card">
+<div class="stat-icon purple">▧</div>
+<div>
+<span>Academic Classes</span>
+<h3>6</h3>
+<small>Senior One to Senior Six</small>
+</div>
+</article>
+</div>
+<div class="dashboard-grid">
+<div class="panel">
+<div class="panel-header">
+<div>
+<h3>Academic Performance</h3>
+<p>Recent school performance overview</p>
+</div>
+<button class="text-button" data-go="performance">
+                                View analysis →
+                            </button>
+</div>
+<div class="chart-container">
+<canvas id="dashboardPerformanceChart"></canvas>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<h3>Marks Approval</h3>
+<p>Recently submitted marks</p>
+</div>
+<button class="text-button" data-go="approvals">
+                                View all →
+                            </button>
+</div>
+<div class="activity-list" id="dashboardApprovalList">
+<p class="empty-state">No pending submissions.</p>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<h3>Recent Announcements</h3>
+<p>Messages sent to school teaching staff</p>
+</div>
+<button class="text-button" data-go="announcements">
+                            View announcements →
+                        </button>
+</div>
+<div class="announcement-preview" id="dashboardAnnouncements">
+<p class="empty-state">No announcements available.</p>
+</div>
+</div>
+</section>
+<!-- TEACHERS -->
+<section class="page-section" id="teachers">
+<div class="section-intro">
+<div>
+<h2>Teachers</h2>
+<p>View and manage the school's teaching staff.</p>
+</div>
+<button class="primary-button" id="addTeacherButton">
+                        + Add Teacher
+                    </button>
+</div>
+<div class="filter-panel">
+<div class="filter-group">
+<label for="teacherSearch">Search teachers</label>
+<input id="teacherSearch" placeholder="Search by name or staff ID" type="search"/>
+</div>
+<div class="filter-group">
+<label for="teacherDepartmentFilter">Department</label>
+<select id="teacherDepartmentFilter">
+<option value="">All Departments</option>
+<option value="Sciences">Sciences</option>
+<option value="Arts">Arts</option>
+<option value="Languages">Languages</option>
+<option value="Mathematics">Mathematics</option>
+</select>
+</div>
+</div>
+<div class="panel table-panel">
+<div class="panel-header">
+<div>
+<h3>Teaching Staff</h3>
+<p>Teacher information and subjects taught</p>
+</div>
+<span class="result-count" id="teacherCount">0 teachers</span>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Teacher</th>
+<th>Staff ID</th>
+<th>Department</th>
+<th>Subjects</th>
+<th>Contact</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="teachersTableBody">
+<tr>
+<td class="empty-cell" colspan="7">No teachers available.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="panel table-panel" id="teacherLessonStatusPanel" style="margin-top:18px">
+ <div class="panel-header"><div><h3>Teacher lesson status</h3><p>Verified QR lesson starts and ends from the school lesson-tracking service.</p></div><button type="button" class="secondary-button" id="refreshTeacherLessonStatus">Refresh status</button></div>
+ <p class="small-muted" id="teacherLessonStatusMessage" role="status">Connect the school lesson-status service to view verified teacher activity.</p>
+ <div class="table-responsive"><table class="data-table"><thead><tr><th>Teacher</th><th>Class / Stream</th><th>Subject</th><th>Period</th><th>Lesson status</th><th>Last verified scan</th></tr></thead><tbody id="teacherLessonStatusRows"><tr><td class="empty-cell" colspan="6">No verified lesson-status data has been loaded.</td></tr></tbody></table></div>
+</div>
+<!-- TEACHER FORM MODAL -->
+<div aria-hidden="true" class="modal" id="teacherModal">
+<div class="modal-backdrop" data-close-modal="teacherModal"></div>
+<div class="modal-content">
+<div class="modal-header">
+<div>
+<h3 id="teacherModalTitle">Add Teacher</h3>
+<p>Enter the teacher's details.</p>
+</div>
+<button aria-label="Close" class="modal-close" data-close-modal="teacherModal">
+                                ×
+                            </button>
+</div>
+<form id="teacherForm">
+<input id="teacherRecordId" type="hidden"/>
+<div class="form-grid">
+<div class="form-group">
+<label for="teacherName">Full Name</label>
+<input id="teacherName" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="teacherStaffId">Staff ID</label>
+<input id="teacherStaffId" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="teacherDepartment">Department</label>
+<select id="teacherDepartment" required="">
+<option value="">Select Department</option>
+<option value="Sciences">Sciences</option>
+<option value="Arts">Arts</option>
+<option value="Languages">Languages</option>
+<option value="Mathematics">Mathematics</option>
+</select>
+</div>
+<div class="form-group">
+<label for="teacherSubjects">Subjects Taught</label>
+<input id="teacherSubjects" placeholder="e.g. Mathematics, Physics" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="teacherPhone">Phone Number</label>
+<input id="teacherPhone" type="tel"/>
+</div>
+<div class="form-group">
+<label for="teacherEmail">Email Address</label>
+<input id="teacherEmail" type="email"/>
+</div>
+<div class="form-group">
+<label for="teacherStatus">Status</label>
+<select id="teacherStatus">
+<option value="Active">Active</option>
+<option value="Inactive">Inactive</option>
+</select>
+</div>
+</div>
+<div class="modal-actions">
+<button class="secondary-button" data-close-modal="teacherModal" type="button">
+                                    Cancel
+                                </button>
+<button class="primary-button" type="submit">
+                                    Save Teacher
+                                </button>
+</div>
+</form>
+</div>
+</div>
+<!-- TEACHER PROFILE MODAL -->
+<div aria-hidden="true" class="modal" id="teacherProfileModal">
+<div class="modal-backdrop" data-close-modal="teacherProfileModal"></div>
+<div class="modal-content">
+<div class="modal-header">
+<div>
+<h3>Teacher Profile</h3>
+<p>Teacher information</p>
+</div>
+<button aria-label="Close" class="modal-close" data-close-modal="teacherProfileModal">
+                                ×
+                            </button>
+</div>
+<div id="teacherProfileContent"></div>
+</div>
+</div>
+</section>
+<!-- ACADEMIC PERFORMANCE -->
+<section class="page-section" id="performance">
+<div class="section-intro"><div><h2>Examination Results</h2><p>View every student's results for a selected examination and academic year.</p></div></div>
+<div class="filter-panel performance-filters">
+<div class="filter-group"><label for="performanceExam">Examination</label><select id="performanceExam"><option value="Beginning of Term">Beginning of Term</option><option value="Mid-Term">Mid-Term</option><option value="End of Term">End of Term</option><option value="Mock Examination">Mock Examination</option><option value="UCE">UCE</option><option value="UACE">UACE</option></select></div>
+<input id="performanceYear" type="hidden" value="2026"/>
+<div class="filter-group"><label for="performanceClass">Class</label><select id="performanceClass"><option value="">All classes</option><option value="S1">S.1</option><option value="S2">S.2</option><option value="S3">S.3</option><option value="S4">S.4</option><option value="S5">S.5</option><option value="S6">S.6</option></select></div>
+<div class="filter-group"><label for="performanceStream">Stream</label><select id="performanceStream"><option value="">All streams</option><option>East</option><option>West</option><option>North</option><option>South</option></select></div>
+<div class="filter-group"><label for="performanceCombination">A-Level combination</label><select id="performanceCombination"><option value="">All combinations</option><option>PCM</option><option>PCB</option><option>HEG</option><option>MEG</option><option>BCM</option></select></div>
+<div class="filter-actions"><button class="primary-button" id="applyPerformanceFilters" type="button">View Results</button><button class="secondary-button" id="resetPerformanceFilters" type="button">Reset</button></div>
+</div>
+<div class="panel"><h3>School examinations</h3><p>Create examinations offered by this school and assign them to the relevant classes.</p><form class="form-grid" id="createExamForm"><div class="form-group"><label for="newExamName">Examination name</label><input id="newExamName" placeholder="e.g. Continuous Assessment 1" required=""/></div><div class="form-group"><label for="newExamClasses">Classes</label><input id="newExamClasses" placeholder="S1, S2, S3" required=""/></div><div class="form-group"><label for="newExamType">Category (optional)</label><input id="newExamType" placeholder="Internal / Mock / UCE"/></div><div class="form-group"><button class="primary-button" type="submit">Add examination</button></div></form></div>
+<div class="panel table-panel"><div class="panel-header"><div><h3 id="performanceTableTitle">Student examination results</h3><p>All subjects are displayed for each student.</p></div><div class="table-tools"><span class="result-count" id="performanceResultCount">0 students</span><button class="primary-button" id="exportPerformanceCSV" type="button">Download Excel CSV</button></div></div>
+<div class="table-responsive"><table class="data-table results-table"><thead id="performanceTableHead"><tr><th>Student</th><th>Student ID</th><th>Class</th><th>Stream</th><th>Combination</th><th>Mathematics</th><th>English</th><th>Biology</th><th>Chemistry</th><th>Physics</th><th>History</th><th>Geography</th><th>Total</th></tr></thead><tbody id="performanceTableBody"><tr><td class="empty-cell" colspan="13">Choose an examination and year, then select View Results.</td></tr></tbody></table></div>
+</div>
+</section>
+<!-- MARKS APPROVAL -->
+<section class="page-section" id="approvals">
+<div class="section-intro">
+<div>
+<h2>Marks Verification and Approval</h2>
+<p>Review marks submitted by teachers before approval.</p>
+</div>
+</div>
+<div class="stats-grid">
+<article class="stat-card">
+<div class="stat-icon orange">◷</div>
+<div>
+<span>Pending Submissions</span>
+<h3 id="approvalPendingTotal">0</h3>
+</div>
+</article>
+<article class="stat-card">
+<div class="stat-icon green">✓</div>
+<div>
+<span>Approved Submissions</span>
+<h3 id="approvalApprovedTotal">0</h3>
+</div>
+</article>
+</div>
+<div class="filter-panel">
+<div class="filter-group">
+<label for="approvalClassFilter">Class</label>
+<select id="approvalClassFilter">
+<option value="">All Classes</option>
+<option value="S1">S.1</option>
+<option value="S2">S.2</option>
+<option value="S3">S.3</option>
+<option value="S4">S.4</option>
+<option value="S5">S.5</option>
+<option value="S6">S.6</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="approvalStreamFilter">Stream</label>
+<select id="approvalStreamFilter">
+<option value="">All Streams</option>
+<option value="East">East</option>
+<option value="West">West</option>
+<option value="North">North</option>
+<option value="South">South</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="approvalStatusFilter">Status</label>
+<select id="approvalStatusFilter">
+<option value="">All Statuses</option>
+<option value="Pending">Pending</option>
+<option value="Approved">Approved</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="approvalTermFilter">Term</label>
+<select id="approvalTermFilter">
+<option value="Term 1">Term 1</option>
+<option value="Term 2">Term 2</option>
+<option value="Term 3">Term 3</option>
+</select>
+</div>
+</div>
+<div class="panel table-panel">
+<div class="panel-header">
+<div>
+<h3>Submitted Marks</h3>
+<p>Approval progress is shown against the total students in each stream.</p>
+</div>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Class</th>
+<th>Stream</th>
+<th>Subject</th>
+<th>Teacher</th>
+<th>Students</th>
+<th>Marks Submitted</th>
+<th>Approval Progress</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="approvalTableBody">
+<tr>
+<td class="empty-cell" colspan="9">No marks submissions available.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- MARKS REVIEW MODAL -->
+<div aria-hidden="true" class="modal" id="marksReviewModal">
+<div class="modal-backdrop" data-close-modal="marksReviewModal"></div>
+<div class="modal-content modal-large">
+<div class="modal-header">
+<div>
+<h3>Review Submitted Marks</h3>
+<p id="marksReviewSubtitle">Verify the submitted marks.</p>
+</div>
+<button aria-label="Close" class="modal-close" data-close-modal="marksReviewModal">
+                                ×
+                            </button>
+</div>
+<div id="marksReviewDetails"></div>
+<div class="modal-actions">
+<button class="secondary-button" data-close-modal="marksReviewModal">
+                                Close
+                            </button>
+<button class="primary-button" id="approveMarksButton">
+                                Approve Marks
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- CENTRAL SCHOOL TIMETABLE -->
+<section class="page-section" id="timetable">
+<div class="section-intro"><div><h2>School Timetable</h2><p>Manage the central timetable for all classes, streams, subjects and lesson periods.</p></div></div>
+<div class="panel timetable-launch-panel"><div class="panel-header"><div><h3>Central school timetable</h3><p>View the school timetable and open its editing tools when changes are needed.</p></div><span class="status-pill status-published">School editable</span></div><button class="primary-button" id="openCentralTimetableEditor" type="button">Open timetable editor</button></div><div hidden="" id="centralTimetableEditor"><div class="panel"><div class="panel-header"><div><h3>Edit central timetable</h3><p>Skod provides the initial timetable structure; the school can edit it here.</p></div><button class="secondary-button" id="closeCentralTimetableEditor" type="button">Close editor</button></div>
+<form class="form-grid" id="centralTimetableForm">
+<div class="form-group"><label for="centralDay">Day</label><select id="centralDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+<div class="form-group"><label for="centralPeriod">Period</label><input id="centralPeriod" placeholder="Period 1" required=""/></div>
+<div class="form-group"><label for="centralStart">Start time</label><input id="centralStart" required="" type="time"/></div>
+<div class="form-group"><label for="centralEnd">End time</label><input id="centralEnd" required="" type="time"/></div>
+<div class="form-group"><label for="centralClass">Class</label><select id="centralClass"><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select></div>
+<div class="form-group"><label for="centralStream">Stream</label><input id="centralStream" placeholder="East / West / Arts"/></div>
+<div class="form-group"><label for="centralSubject">Subject</label><input id="centralSubject" required=""/></div>
+<div class="form-group"><label for="centralTeacher">Teacher</label><input id="centralTeacher"/></div>
+<div class="form-group"><label for="centralRoom">Room</label><input id="centralRoom"/></div>
+<div class="form-group full-width"><button class="primary-button" type="submit">Add timetable period</button></div>
+</form>
+</div>
+<div class="panel"><div class="panel-header"><div><h3>Current timetable entries</h3><p>Blank days remain free of scheduled lessons.</p></div><button class="secondary-button" id="clearCentralTimetable" type="button">Clear timetable entries</button></div><div class="table-responsive"><table class="data-table"><thead><tr><th>Day</th><th>Period</th><th>Time</th><th>Class / stream</th><th>Subject</th><th>Teacher</th><th>Room</th><th>Action</th></tr></thead><tbody id="centralTimetableRows"><tr><td class="empty-cell" colspan="8">No custom timetable entries yet.</td></tr></tbody></table></div></div>
+</div></section>
+<!-- SYLLABUS TRACKING -->
+<section class="page-section" id="syllabus">
+<div class="section-intro">
+<div>
+<h2>Syllabus Tracking</h2>
+<p>Monitor topic coverage for every class and stream.</p>
+</div>
+</div>
+<div class="filter-panel syllabus-filters">
+<div class="filter-group">
+<label for="syllabusClassFilter">Class</label>
+<select id="syllabusClassFilter">
+<option value="">All Classes</option>
+<option value="S1">S.1</option>
+<option value="S2">S.2</option>
+<option value="S3">S.3</option>
+<option value="S4">S.4</option>
+<option value="S5">S.5</option>
+<option value="S6">S.6</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="syllabusStreamFilter">Stream</label>
+<select id="syllabusStreamFilter">
+<option value="">All Streams</option>
+<option value="East">East</option>
+<option value="West">West</option>
+<option value="North">North</option>
+<option value="South">South</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="syllabusSubjectFilter">Subject</label>
+<select id="syllabusSubjectFilter">
+<option value="">All Subjects</option>
+<option value="Mathematics">Mathematics</option>
+<option value="English">English</option>
+<option value="Biology">Biology</option>
+<option value="Chemistry">Chemistry</option>
+<option value="Physics">Physics</option>
+<option value="History">History</option>
+<option value="Geography">Geography</option>
+</select>
+</div>
+<div class="filter-group">
+<label for="syllabusTeacherFilter">Teacher</label>
+<select id="syllabusTeacherFilter">
+<option value="">All Teachers</option>
+</select>
+</div>
+</div>
+<div class="panel table-panel">
+<div class="panel-header">
+<div>
+<h3>Class and Stream Coverage</h3>
+<p>Completed topics compared with the total topics for each class and stream.</p>
+</div>
+</div>
+<div class="table-responsive">
+<table class="data-table syllabus-table">
+<thead>
+<tr>
+<th>Class</th>
+<th>Stream</th>
+<th>Subject</th>
+<th>Teacher</th>
+<th>Coverage</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody id="syllabusTableBody">
+<tr>
+<td class="empty-cell" colspan="6">No syllabus coverage available.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- ACADEMIC REPORTS -->
+<section class="page-section" id="reports">
+<div class="section-intro report-section-heading"><div><span class="section-kicker">ASSESSMENT &amp; PUBLICATION</span><h2>Academic Reports</h2><p>Prepare report cards, review individual records and control when reports become available to learners and parents.</p></div><div class="report-heading-mark">▤</div></div>
+<div class="panel report-builder">
+<div class="panel-header">
+<div>
+<span class="section-kicker">STEP 1 · GENERATE</span><h3>Build report cards</h3>
+<p>Select the examination, classes and streams for the reports you want to prepare.</p>
+</div>
+</div>
+<form id="reportGenerationForm">
+<div class="form-grid">
+<input id="reportYear" type="hidden" value="2026"/>
+<input id="reportTerm" type="hidden" value="2026"/>
+<div class="form-group full-width"><label>Select classes (you may select more than one)</label><div class="multi-check-grid" id="reportClasses"><label><input type="checkbox" value="S1"/> S.1</label><label><input type="checkbox" value="S2"/> S.2</label><label><input type="checkbox" value="S3"/> S.3</label><label><input type="checkbox" value="S4"/> S.4</label><label><input type="checkbox" value="S5"/> S.5</label><label><input type="checkbox" value="S6"/> S.6</label></div></div>
+<div class="form-group full-width"><label>Select streams (you may select more than one)</label><div class="multi-check-grid" id="reportStreams"><label><input type="checkbox" value="East"/> East</label><label><input type="checkbox" value="West"/> West</label><label><input type="checkbox" value="North"/> North</label><label><input type="checkbox" value="South"/> South</label></div></div>
+<div class="form-group"><label for="reportPassMark">Promotional Passmark (%) <span class="optional-label">Optional</span></label><input id="reportPassMark" max="100" min="0" placeholder="Leave blank to omit passmark" type="number"/></div>
+</div>
+<div class="form-actions">
+<button class="primary-button" type="submit">
+                                Generate Report Cards
+                            </button>
+</div>
+</form>
+</div>
+<div class="panel table-panel report-individual">
+<div class="panel-header">
+<div>
+<span class="section-kicker">STEP 2 · REVIEW</span><h3>Individual student reports</h3>
+<p>Search for a student to view their report card.</p>
+</div>
+</div>
+<div class="filter-panel embedded-filter">
+<div class="filter-group">
+<label for="reportStudentSearch">Student name or ID</label>
+<input id="reportStudentSearch" placeholder="Search student" type="search"/>
+</div>
+<div class="filter-group">
+<label for="reportStudentClass">Class</label>
+<select id="reportStudentClass">
+<option value="">All Classes</option>
+<option value="S1">S.1</option>
+<option value="S2">S.2</option>
+<option value="S3">S.3</option>
+<option value="S4">S.4</option>
+<option value="S5">S.5</option>
+<option value="S6">S.6</option>
+</select>
+</div>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Student</th>
+<th>Student ID</th>
+<th>Class</th>
+<th>Stream</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="reportStudentsTableBody">
+<tr>
+<td class="empty-cell" colspan="5">Search for a student to view report cards.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="panel report-grading" id="gradingSetupPanel"><div class="panel-header"><div><h3>Grading setup</h3><p>Set score ranges, type the grade label and write the comment that appears beside that grade on reports.</p></div><span class="status-pill status-review">Required before generation</span></div><div class="form-group"><label for="gradingSubject">Apply grading to</label><select id="gradingSubject"><option value="all">All subjects (default)</option><option>Mathematics</option><option>English</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>History</option><option>Geography</option></select></div><div class="grading-table-wrap"><table class="grading-table"><thead><tr><th>Minimum score</th><th>Maximum score</th><th>Grade</th><th>Report comment</th><th></th></tr></thead><tbody id="gradingRows"><tr><td><input aria-label="Minimum score" max="100" min="0" type="number" value="80"/></td><td><input aria-label="Maximum score" max="100" min="0" type="number" value="100"/></td><td><input aria-label="Grade name" value="A"/></td><td><input aria-label="Grade comment" value="Excellent"/></td><td><button class="secondary-button" data-remove-grade="" type="button">Remove</button></td></tr><tr><td><input aria-label="Minimum score" max="100" min="0" type="number" value="70"/></td><td><input aria-label="Maximum score" max="100" min="0" type="number" value="79"/></td><td><input aria-label="Grade name" value="B"/></td><td><input aria-label="Grade comment" value="Very good"/></td><td><button class="secondary-button" data-remove-grade="" type="button">Remove</button></td></tr><tr><td><input aria-label="Minimum score" max="100" min="0" type="number" value="60"/></td><td><input aria-label="Maximum score" max="100" min="0" type="number" value="69"/></td><td><input aria-label="Grade name" value="C"/></td><td><input aria-label="Grade comment" value="Good"/></td><td><button class="secondary-button" data-remove-grade="" type="button">Remove</button></td></tr><tr><td><input aria-label="Minimum score" max="100" min="0" type="number" value="50"/></td><td><input aria-label="Maximum score" max="100" min="0" type="number" value="59"/></td><td><input aria-label="Grade name" value="D"/></td><td><input aria-label="Grade comment" value="Satisfactory"/></td><td><button class="secondary-button" data-remove-grade="" type="button">Remove</button></td></tr><tr><td><input aria-label="Minimum score" max="100" min="0" type="number" value="0"/></td><td><input aria-label="Maximum score" max="100" min="0" type="number" value="49"/></td><td><input aria-label="Grade name" value="E"/></td><td><input aria-label="Grade comment" value="Needs improvement"/></td><td><button class="secondary-button" data-remove-grade="" type="button">Remove</button></td></tr></tbody></table></div><div class="grading-actions"><button class="secondary-button" id="addGradeRow" type="button">Add grade</button><button class="secondary-button" id="saveGradingSetup" type="button">Save grading setup</button><span class="small-muted" id="gradingSetupStatus">Confirm the grading scheme before generating reports.</span></div></div><div class="panel report-publication"><div class="panel-header"><div><span class="section-kicker">STEP 3 · RELEASE</span><h3>Report publication</h3><p>Withhold selected learners when required, then publish eligible reports.</p></div></div><p>Select reports to withhold before publication. Withheld reports remain in this list for later release.</p><div class="form-grid"><div class="form-group"><label for="withholdClass">Filter by class</label><select id="withholdClass"><option value="">All classes</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select></div><div class="form-group"><label for="withholdStream">Filter by stream</label><select id="withholdStream"><option value="">All streams</option><option>East</option><option>West</option><option>North</option><option>South</option></select></div></div><div class="multi-check-grid" id="reportWithholdList"><label><input type="checkbox" value="GSS001"/> Michael Ssenyonjo · S1 East</label><label><input type="checkbox" value="GSS002"/> Mary Ssenyonjo · S2 West</label></div><button class="secondary-button" id="saveWithheldReports" type="button">Save withheld list</button><button class="primary-button" id="publishEligibleReports" type="button">Publish eligible reports</button><button class="secondary-button" id="releaseWithheldReports" type="button">Release selected withheld reports</button><div class="form-group"><label for="promotionStatusFilter">Promotion status</label><select id="promotionStatusFilter"><option value="">All learners</option><option value="promoted">Promoted</option><option value="not-promoted">Not promoted</option></select><input id="promotionStudentSearch" placeholder="Search promotion list" type="search"/></div><div class="table-responsive" id="promotionResults"></div><p class="small-muted">Initial publication requires Headteacher confirmation. Reports released later from the withheld list can be published by DOS after the school's manual confirmation.</p></div>
+</section></div>
+
+<!-- REPORT CARD DISPLAY -->
+<div aria-hidden="true" class="modal" id="reportCardModal">
+<div class="modal-backdrop" data-close-modal="reportCardModal"></div>
+<div class="modal-content modal-large">
+<div class="modal-header">
+<div>
+<h3>Student Report Card</h3>
+<p>Academic performance report</p>
+</div>
+<button aria-label="Close" class="modal-close" data-close-modal="reportCardModal">
+                                ×
+                            </button>
+</div>
+<div id="reportCardPreview"></div>
+<div class="modal-actions">
+<button class="secondary-button" data-close-modal="reportCardModal">
+                                Close
+                            </button>
+</div>
+</div>
+</div>
+
+<!-- ANNOUNCEMENTS -->
+<section class="page-section" id="announcements">
+<div class="section-intro">
+<div>
+<h2>Teacher Announcements</h2>
+<p>Communicate with all teachers, individual teachers or departments.</p>
+</div>
+<button class="primary-button" id="newAnnouncementButton">
+                        + New Announcement
+                    </button>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<h3>Create Announcement</h3>
+<p>Choose who should receive the announcement.</p>
+</div>
+</div>
+<form id="announcementForm">
+<div class="form-grid">
+<div class="form-group">
+<label for="announcementTitle">Announcement Title</label>
+<input id="announcementTitle" placeholder="Enter announcement title" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="announcementTarget">Target Audience</label>
+<select id="announcementTarget" required="">
+<option value="All Teachers">All Teachers</option>
+<option value="Individual Teacher">Individual Teacher</option>
+<option value="Department">Department</option>
+</select>
+</div>
+<div class="form-group" hidden="" id="announcementTeacherGroup">
+<label for="announcementTeacher">Select Teacher</label>
+<select id="announcementTeacher">
+<option value="">Select Teacher</option>
+</select>
+</div>
+<div class="form-group" hidden="" id="announcementDepartmentGroup">
+<label for="announcementDepartment">Select Department</label>
+<select id="announcementDepartment">
+<option value="">Select Department</option>
+<option value="Sciences">Sciences</option>
+<option value="Arts">Arts</option>
+<option value="Languages">Languages</option>
+<option value="Mathematics">Mathematics</option>
+</select>
+</div>
+<div class="form-group full-width">
+<label for="announcementMessage">Announcement Message</label>
+<textarea id="announcementMessage" placeholder="Write your announcement..." required="" rows="5"></textarea>
+</div>
+</div>
+<div class="form-actions">
+<button class="secondary-button" type="reset">
+                                Clear
+                            </button>
+<button class="primary-button" type="submit">
+                                Publish Announcement
+                            </button>
+</div>
+</form>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div>
+<h3>Published Announcements</h3>
+<p>Previously published messages and their recipients.</p>
+</div>
+</div>
+<div class="announcements-list" id="announcementsList">
+<p class="empty-state">No announcements have been published.</p>
+</div>
+</div>
+</section>
+
+</main>
+<!-- NOTIFICATION -->
+<div aria-live="polite" class="toast-container" id="toastContainer"></div>
+<!-- CHART LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- DOS PORTAL JAVASCRIPT -->
+<script src="dos.js"></script>
+<script src="../../shared/skod-shared.js"></script></body>
+</html>

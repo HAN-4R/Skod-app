@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skod | Teacher Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#f5a623;--primary-dark:#dd8d05;--primary-light:#fff4df;
+  --success:#22c55e;--danger:#ef4444;--text:#2d3748;--muted:#718096;
+  --bg:#f5f7fb;--white:#fff;--border:#e8eaf0;--nav:#fff;
+  --shadow:0 3px 14px rgba(34,48,73,.045);--radius:13px;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;font-size:13px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--nav);border-right:1px solid var(--border);padding:22px 15px;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 24px;border-bottom:1px solid var(--border)}
+.logo{font-size:27px;font-weight:700;letter-spacing:-1.5px}.logo .k{color:#22a06b}.logo .o{color:#2878c8}.logo .d{color:var(--primary)}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:-3px}
+.nav-label{font-size:9px;font-weight:700;color:#a0a9b7;letter-spacing:1.1px;padding:22px 12px 8px}
+.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#657184;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;transition:.18s}
+.nav button:hover{background:#f8f9fc;color:var(--text)}.nav button.active{background:var(--primary-light);color:#9b6100;font-weight:600}
+.nav .ico{width:18px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding:16px 8px 0}
+.school-mini{background:#f8f9fc;padding:12px;border-radius:10px;display:flex;gap:9px;align-items:center}.school-icon{width:32px;height:32px;background:#eaf1ff;color:#3868a6;border-radius:9px;display:grid;place-items:center;font-weight:700}
+.school-mini b{display:block;font-size:10px}.school-mini small{color:var(--muted);font-size:9px}
+.main{margin-left:245px;min-height:100vh}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:10}
+.top-left{display:flex;align-items:center;gap:14px}.page-context{font-size:11px;color:var(--muted)}.page-context b{color:var(--text);font-size:13px;display:block}
+.top-actions{display:flex;align-items:center;gap:18px}.icon-btn{border:0;background:#f7f8fb;border-radius:9px;width:36px;height:36px;color:#657184;position:relative}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--danger);top:7px;right:7px;border:1px solid white}
+.profile{display:flex;align-items:center;gap:9px}.avatar{width:36px;height:36px;border-radius:50%;background:#fff0d4;color:#986000;display:grid;place-items:center;font-weight:700}.profile b{display:block;font-size:11px}.profile small{font-size:9px;color:var(--muted)}
+.menu-toggle{display:none}.content{max-width:1500px;margin:auto;padding:27px 32px 45px}.welcome{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:23px;gap:15px}.welcome h1{font-size:21px;margin:0 0 4px;font-weight:600;letter-spacing:-.5px}.welcome p{margin:0;color:var(--muted);font-size:11px}.date-chip{background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 12px;color:#667085;font-size:10px;white-space:nowrap}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:19px}.stat,.panel,.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:16px;display:flex;align-items:center;gap:13px}.stat-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}.orange{background:#fff4df;color:#d58b0c}.green{background:#e9f9ef;color:#1c9a51}.blue{background:#eaf2ff;color:#3976c6}.purple{background:#f2edff;color:#7655c7}
+.stat strong{font-size:21px;display:block;line-height:1.2;font-weight:600}.stat span{color:var(--muted);font-size:10px}
+.dashboard-grid{grid-template-columns:minmax(0,1.55fr) minmax(270px,.9fr);align-items:start}.panel{padding:18px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.panel-head h2,.section-title{font-size:13px;font-weight:600;margin:0}.subtle{color:var(--muted);font-size:10px}.link-btn{border:0;background:transparent;color:#c5820b;font-size:10px;font-weight:600;padding:5px}
+.lesson{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f1f5}.lesson:last-child{border-bottom:0;padding-bottom:0}.time{font-size:10px;font-weight:600;background:#f7f8fb;border-radius:7px;padding:8px;text-align:center}.lesson b{font-size:11px;font-weight:600;display:block}.lesson small{font-size:9px;color:var(--muted)}.pill{border-radius:20px;padding:5px 9px;font-size:9px;font-weight:600;white-space:nowrap}.pill.orange-pill{background:#fff4df;color:#a86c00}.pill.green-pill{background:#eaf9ef;color:#168447}.pill.blue-pill{background:#edf4ff;color:#326db4}.pill.gray-pill{background:#f1f3f6;color:#687385}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 7px;font-size:10px}.progress{height:7px;background:#edf0f4;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--success);border-radius:20px}
+.notice{padding:11px 0;border-bottom:1px solid #f0f1f5}.notice:last-child{border:0;padding-bottom:0}.notice b{font-size:10px;display:block;margin-bottom:3px}.notice p{font-size:9px;color:var(--muted);margin:0 0 5px;line-height:1.6}.notice small{font-size:9px;color:#9aa3b1}
+.reminder{background:#fff9ed;border:1px solid #f7e8c9;border-radius:10px;padding:13px;display:flex;gap:10px;margin-top:15px}.reminder .bell{font-size:17px}.reminder b{font-size:10px;display:block}.reminder p{font-size:9px;color:#8b7651;margin:3px 0 0;line-height:1.6}
+.view{display:none}.view.active{display:block}.view-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.view-header h1{font-size:20px;margin:0 0 4px;font-weight:600}.view-header p{font-size:10px;color:var(--muted);margin:0}
+.btn{border:0;border-radius:8px;padding:9px 14px;font-size:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--primary);color:#382500}.btn-primary:hover{background:#ed9c14}.btn-outline{background:#fff;border:1px solid var(--border);color:#596579}.btn-soft{background:var(--primary-light);color:#9b6100}.btn-danger{background:#fff0f0;color:#c53b3b}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.field,select,textarea{border:1px solid var(--border);border-radius:8px;padding:9px 11px;background:#fff;color:var(--text);outline:none;font-size:10px;width:100%}.field:focus,select:focus,textarea:focus{border-color:#f0bd61;box-shadow:0 0 0 3px #fff4df}.toolbar select,.toolbar input{width:auto;min-width:155px}
+.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;min-width:0}.table th{text-align:left;color:#8791a1;font-size:9px;font-weight:600;background:#fafbfc;padding:11px 12px;white-space:nowrap}.table td{padding:12px;font-size:10px;border-bottom:1px solid #f0f1f5}.table tr:last-child td{border-bottom:0}.table td b{font-weight:600}.table .muted{color:var(--muted);font-size:9px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;overflow:visible;padding-bottom:5px}.day-col{background:#fff;border:1px solid var(--border);border-radius:11px;padding:9px;min-width:0}.day-col h3{font-size:10px;margin:0 0 12px}.day-col h3 small{display:block;color:var(--muted);font-weight:400;margin-top:2px}.period{border-left:3px solid var(--primary);background:#fff8eb;border-radius:6px;padding:9px;margin-bottom:8px}.period.blue-period{border-color:#5d91d4;background:#f1f6ff}.period b{font-size:9px;display:block}.period small{font-size:8px;color:var(--muted);display:block;margin-top:4px}.topic-list{display:grid;gap:8px}.topic-item{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:9px}.topic-item input,.attendance-check{accent-color:var(--success);width:15px;height:15px}.topic-item label{font-size:10px;flex:1}.topic-item.done label{text-decoration:line-through;color:#8993a1}.topic-meta{font-size:9px;color:var(--muted)}
+.class-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.class-card{padding:15px;background:#fff;border:1px solid var(--border);border-radius:11px}.class-card h3{font-size:12px;margin:0 0 4px}.class-card p{font-size:9px;color:var(--muted);margin:0 0 12px}.class-card .class-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f1f5;padding-top:10px;font-size:9px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.form-group label{display:block;font-size:9px;color:#657184;margin-bottom:6px;font-weight:600}.form-group{min-width:0}.mark-input{width:75px;padding:7px}.note-card{padding:14px;border:1px solid var(--border);border-radius:10px;background:#fff}.note-card p{font-size:10px;line-height:1.7;margin:8px 0}.note-card small{font-size:9px;color:var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:10px}.mobile-nav{display:none}.toast{position:fixed;bottom:22px;right:22px;background:#26364d;color:white;padding:12px 17px;border-radius:9px;font-size:10px;box-shadow:0 8px 25px #1b2a4030;z-index:50;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){.sidebar{width:220px}.main{margin-left:220px}.content{padding:23px}.topbar{padding:0 23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:transform .25s;width:260px;box-shadow:10px 0 30px #1b2a4015}.sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}.topbar{height:62px;padding:0 15px}.menu-toggle{display:inline-grid;place-items:center}.profile .profile-text{display:none}.top-actions{gap:9px}
+ .content{padding:20px 14px 82px}.welcome h1{font-size:18px}.date-chip{font-size:9px;padding:8px}.stats{gap:9px}.stat{padding:12px;gap:9px}.stat-icon{width:34px;height:34px}.stat strong{font-size:18px}.stat span{font-size:9px}
+ .dashboard-grid{grid-template-columns:1fr}.panel{padding:14px}.view-header{align-items:flex-start}.view-header h1{font-size:18px}.class-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr 1fr}
+ .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:15;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+ .mobile-nav button{border:0;background:transparent;color:#8791a1;font-size:8px;display:grid;gap:3px;justify-items:center;min-width:54px}.mobile-nav button span{font-size:17px}.mobile-nav button.active{color:#bd7b0b;font-weight:600}
+}
+@media(max-width:900px){.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.week-grid{grid-template-columns:1fr}.date-chip{display:none}.class-cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.lesson{grid-template-columns:77px 1fr auto;gap:8px}.lesson .pill{font-size:8px;padding:4px 6px}.top-actions{gap:6px}.welcome{margin-bottom:17px}}
+</style>
+<link rel="stylesheet" href="../../shared/skod-shared.css"></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo"><span style="color:#2674bd">S</span><span class="k">k</span><span class="o">o</span><span class="d">d</span></div><div><b style="font-size:11px">TEACHER PORTAL</b><small>School management</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">⌂</span>Dashboard</button>
+    <button data-view="timetable"><span class="ico">▦</span>My Timetable</button>
+    <button data-view="lessonqr"><span class="ico">▣</span>Lesson QR Check-in</button>
+    <button data-view="subjects"><span class="ico">▤</span>Subjects & Topics</button>
+    <button data-view="classes"><span class="ico">♙</span>My Classes</button>
+  </nav>
+  <div class="nav-label">ASSESSMENT</div>
+  <nav class="nav">
+    <button data-view="exams"><span class="ico">▥</span>Exams & Performance</button>
+    <button data-view="marks"><span class="ico">✎</span>Enter Marks</button>
+  </nav>
+  <div class="nav-label">COMMUNICATION</div>
+  <nav class="nav">
+    <button data-view="notices"><span class="ico">▣</span>Notice Board</button>
+    <button data-view="notes"><span class="ico">♧</span>Personal Notes</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="school-mini"><div class="school-icon">G</div><div><b>Greenfield Secondary</b><small>Teacher account</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="top-left"><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button><div class="page-context"><b id="topTitle">Dashboard</b><span>Greenfield Secondary School</span></div></div>
+  <div class="top-actions"><button class="icon-btn" title="Notifications" onclick="navigate('notices')">♧<i class="dot"></i></button><div class="profile"><div class="avatar">JS</div><div class="profile-text"><b>Mr. James Ssenyonjo</b><small>Individual Teacher</small></div></div></div>
+</header>
+<div class="content">
+<section class="view active" id="view-dashboard">
+  <div class="welcome"><div><h1>Good afternoon, Mr. Ssenyonjo</h1><p>Here is an overview of your teaching activities.</p></div><div class="date-chip">Sunday, 6 December 2026</div></div>
+  <div class="grid stats">
+    <div class="stat"><div class="stat-icon orange">▤</div><div><strong>4</strong><span>Assigned subjects</span></div></div>
+    <div class="stat"><div class="stat-icon blue">♙</div><div><strong>5</strong><span>Assigned classes</span></div></div>
+    <div class="stat"><div class="stat-icon green">◷</div><div><strong>3</strong><span>Lessons today</span></div></div>
+    <div class="stat"><div class="stat-icon purple">☑</div><div><strong id="pendingCount">6</strong><span>Topics remaining</span></div></div>
+  </div>
+  <div class="grid dashboard-grid">
+    <div>
+      <div class="panel"><div class="panel-head"><div><h2>Today's lessons</h2><span class="subtle">Your scheduled teaching periods</span></div><button class="link-btn" onclick="navigate('timetable')">Full timetable →</button></div>
+        <div class="lesson"><div class="time">8:00 – 8:40</div><div><b>Mathematics</b><small>Senior 2 East · Room 04</small></div><span class="pill green-pill">Next lesson</span></div>
+        <div class="lesson"><div class="time">9:20 – 10:00</div><div><b>Mathematics</b><small>Senior 3 West · Room 08</small></div><span class="pill gray-pill">Scheduled</span></div>
+        <div class="lesson"><div class="time">11:20 – 12:00</div><div><b>Physics</b><small>Senior 4 East · Laboratory</small></div><span class="pill gray-pill">Scheduled</span></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>Lesson check-in status</h2><span class="subtle">Live lesson activity and check-in details</span></div><span class="pill green-pill">2 checked in</span></div><div class="notice"><b>Mathematics · Senior 2 East</b><p>Lesson started · Room 04 · QR check-in confirmed</p><small>Today · 8:00 AM</small></div><div class="notice"><b>Physics · Senior 4 East</b><p>Upcoming · Check-in not yet started</p><small>Today · 11:20 AM</small></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Syllabus progress</h2><span class="subtle">Topics completed across your subjects</span></div><button class="link-btn" onclick="navigate('subjects')">Manage topics →</button></div>
+        <div class="progress-row"><span>Mathematics</span><b>75%</b></div><div class="progress"><i style="width:75%"></i></div>
+        <div class="progress-row"><span>Physics</span><b>60%</b></div><div class="progress"><i style="width:60%"></i></div>
+        <div class="progress-row"><span>Chemistry</span><b>80%</b></div><div class="progress"><i style="width:80%"></i></div>
+        <div class="progress-row"><span>Computer Studies</span><b>45%</b></div><div class="progress"><i style="width:45%"></i></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel"><div class="panel-head"><div><h2>Upcoming examinations</h2><span class="subtle">Your assigned subjects and classes</span></div><button class="link-btn" onclick="navigate('exams')">View all →</button></div>
+        <div class="notice"><b>Beginning of Term Examination</b><p>Mathematics · Senior 2 East</p><small>12 December 2026</small></div>
+        <div class="notice"><b>Mock Examination</b><p>Physics · Senior 4 East</p><small>16 December 2026</small></div>
+        <div class="notice"><b>End of Term Examination</b><p>Mathematics · Senior 3 West</p><small>19 December 2026</small></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>School notices</h2><span class="subtle">Latest staff announcements</span></div><button class="link-btn" onclick="navigate('notices')">All notices →</button></div>
+        <div class="notice"><b>Submission of examination marks</b><p>Teachers should submit marks within the stipulated period.</p><small>Director of Studies · 4 Dec</small></div>
+        <div class="notice"><b>Staff meeting</b><p>Please check the staff meeting arrangements.</p><small>Head Teacher · 5 Dec</small></div>
+      </div>
+      <div class="reminder"><div class="bell">♧</div><div><b>Lesson reminders</b><p>Automatic reminders for upcoming lessons will be enabled when the timetable backend is connected.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-lessonqr"><div class="view-header"><div><p class="eyebrow">LESSON ATTENDANCE</p><h1>Lesson QR Check-in</h1><p class="subtle">Scan the QR code displayed in your classroom. Skod verifies your timetable, scan time and school location.</p></div></div><div class="qr-workspace panel"><div class="qr-workspace-head"><div><span class="pill orange-pill">Secure classroom verification</span><h2>Start or end your lesson</h2><p>Use the live camera only. Gallery uploads and manual lesson selection are not permitted.</p></div><div class="qr-shield">⌑</div></div><div class="qr-action-grid"><button class="btn btn-primary qr-action-btn" id="startLessonScan" type="button" onclick="beginQrScan('start')"><span class="qr-action-icon">▣</span><span><b>Check in to start lesson</b><small>Scan your classroom QR code to begin.</small></span></button><button class="btn btn-outline qr-action-btn" id="endLessonScan" type="button" onclick="beginQrScan('end')"><span class="qr-action-icon">✓</span><span><b>End lesson</b><small>Scan the classroom QR code to end your active lesson.</small></span></button></div><div class="qr-camera-panel" id="qrCameraWrap" hidden><video id="qrVideo" playsinline muted></video><div class="qr-camera-caption">Hold the classroom QR code inside the camera view.</div></div><div class="qr-status-line"><span id="qrConnectionStatus" class="pill gray-pill">Camera off</span><span id="qrLocationBadge" class="pill gray-pill">Location not checked</span></div><p id="qrScanMessage" class="qr-message" role="status">Choose one of the two actions to open the live camera scanner.</p><p id="qrLocationStatus" class="subtle">Your location is checked only during lesson verification.</p><div id="lessonLiveStatus" class="lesson-live-status"><span class="status-indicator"></span><div><b>No lesson action confirmed</b><p>Confirmed lesson details will appear here.</p></div></div></div></section>
+
+<section class="view" id="view-timetable">
+  <div class="view-header"><div><h1>My Timetable</h1><p>View the subjects, classes, days and periods assigned to you.</p></div><span class="pill orange-pill">Academic year 2026</span></div>
+  <div class="panel"><div class="panel-head"><div><h2>Weekly teaching timetable</h2><span class="subtle">Your seven-day timetable. Leave off days empty.</span></div><div class="toolbar"><button class="btn btn-outline" type="button" onclick="openTimetableEditor()">Edit timetable</button><button class="btn btn-outline" onclick="window.print()">Print timetable</button></div></div>
+    <div class="week-grid">
+      <div class="day-col"><h3>Monday<small>3 lessons</small></h3><div class="period"><b>8:00 – 8:40</b><small>Mathematics</small><small>Senior 2 East</small></div><div class="period blue-period"><b>9:20 – 10:00</b><small>Physics</small><small>Senior 4 East</small></div><div class="period"><b>11:20 – 12:00</b><small>Mathematics</small><small>Senior 3 West</small></div></div>
+      <div class="day-col"><h3>Tuesday<small>2 lessons</small></h3><div class="period blue-period"><b>8:40 – 9:20</b><small>Physics</small><small>Senior 4 West</small></div><div class="period"><b>10:40 – 11:20</b><small>Mathematics</small><small>Senior 2 West</small></div></div>
+      <div class="day-col"><h3>Wednesday<small>2 lessons</small></h3><div class="period"><b>8:00 – 8:40</b><small>Mathematics</small><small>Senior 2 East</small></div><div class="period blue-period"><b>12:00 – 12:40</b><small>Physics</small><small>Senior 4 East</small></div></div>
+      <div class="day-col"><h3>Thursday<small>2 lessons</small></h3><div class="period"><b>9:20 – 10:00</b><small>Mathematics</small><small>Senior 3 West</small></div><div class="period blue-period"><b>11:20 – 12:00</b><small>Physics</small><small>Senior 4 West</small></div></div>
+      <div class="day-col"><h3>Friday<small>2 lessons</small></h3><div class="period"><b>8:40 – 9:20</b><small>Mathematics</small><small>Senior 2 West</small></div><div class="period blue-period"><b>10:00 – 10:40</b><small>Physics</small><small>Senior 4 East</small></div></div>
+      <div class="day-col"><h3>Saturday<small>Off day</small></h3><p class="subtle">No lessons scheduled</p></div><div class="day-col"><h3>Sunday<small>Off day</small></h3><p class="subtle">No lessons scheduled</p></div>
+      
+      
+    </div>
+  </div>
+  <div class="reminder"><div class="bell">♧</div><div><b>Upcoming lesson notifications</b><p>Upcoming lesson reminders based on your teaching timetable.</p></div></div>
+</section>
+
+<section class="view" id="view-subjects">
+  <div class="view-header"><div><h1>Subjects & Topics</h1><p>View your allocated subjects and update syllabus completion.</p></div></div>
+  <div class="panel"><div class="toolbar"><select id="subjectSelect" onchange="renderTopics()"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Computer Studies</option></select><select id="topicClass"><option>All assigned classes</option><option>Senior 2</option><option>Senior 3</option><option>Senior 4</option></select></div>
+    <div class="panel-head"><div><h2 id="topicHeading">Mathematics syllabus</h2><span class="subtle">Tick a topic when you have completed teaching it.</span></div><span class="pill green-pill" id="topicSummary">2 of 4 completed</span></div>
+    <div class="progress" style="margin-bottom:15px"><i id="topicProgress" style="width:50%"></i></div><div class="topic-list" id="topicList"></div><div class="toolbar" style="margin-top:14px"><input class="field" id="newTopicInput" placeholder="Add a topic to this subject"><button class="btn btn-outline" type="button" onclick="addTopic()">Add topic</button></div>
+  </div>
+  <div class="panel"><h2 class="section-title">Subject allocation</h2><div class="table-wrap"><table class="table"><thead><tr><th>SUBJECT</th><th>CLASSES ASSIGNED</th><th>TOPIC PROGRESS</th></tr></thead><tbody>
+    <tr><td><b>Mathematics</b></td><td>Senior 2 East, Senior 2 West, Senior 3 West</td><td>75%</td></tr><tr><td><b>Physics</b></td><td>Senior 4 East, Senior 4 West</td><td>60%</td></tr><tr><td><b>Chemistry</b></td><td>Senior 3 East</td><td>80%</td></tr><tr><td><b>Computer Studies</b></td><td>Senior 2 East</td><td>45%</td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section class="view" id="view-classes">
+  <div class="view-header"><div><h1>My Classes</h1><p>Access student lists, take rollcall and review attendance history.</p></div></div>
+  <div class="grid class-cards" id="classCards">
+    <div class="class-card"><h3>Senior 2 East</h3><p>Mathematics · 38 students</p><div class="class-foot"><span>Class list & rollcall</span><button class="link-btn" onclick="selectClass('Senior 2 East')">Open →</button></div></div>
+    <div class="class-card"><h3>Senior 2 West</h3><p>Mathematics · 36 students</p><div class="class-foot"><span>Class list & rollcall</span><button class="link-btn" onclick="selectClass('Senior 2 West')">Open →</button></div></div>
+    <div class="class-card"><h3>Senior 3 West</h3><p>Mathematics · 34 students</p><div class="class-foot"><span>Class list & rollcall</span><button class="link-btn" onclick="selectClass('Senior 3 West')">Open →</button></div></div>
+    <div class="class-card"><h3>Senior 4 East</h3><p>Physics · 32 students</p><div class="class-foot"><span>Class list & rollcall</span><button class="link-btn" onclick="selectClass('Senior 4 East')">Open →</button></div></div>
+    <div class="class-card"><h3>Senior 4 West</h3><p>Physics · 30 students</p><div class="class-foot"><span>Class list & rollcall</span><button class="link-btn" onclick="selectClass('Senior 4 West')">Open →</button></div></div>
+  </div>
+  <div class="panel" id="rollcallPanel" style="margin-top:16px"><div class="panel-head"><div><h2 id="classHeading">Senior 2 East · Student rollcall</h2><span class="subtle">Select attendance for this lesson</span></div><button class="btn btn-outline" onclick="showHistory()">Attendance history</button></div>
+    <div class="toolbar"><select id="rollSubject"><option>Mathematics</option><option>Physics</option></select><input type="date" id="rollDate" class="field" style="max-width:170px"></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>STUDENT</th><th>ATTENDANCE</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px"><span class="subtle" id="attendanceSummary">Present: 4 · Absent: 1</span><button class="btn btn-primary" onclick="saveRollcall()">Save rollcall</button></div>
+    <div id="historyBox" style="display:none;margin-top:16px;border-top:1px solid var(--border);padding-top:14px"><h3 class="section-title">Recent attendance history</h3><div class="notice"><b>5 December 2026 · Mathematics</b><p>Senior 2 East · Attendance recorded</p></div><div class="notice"><b>4 December 2026 · Mathematics</b><p>Senior 2 East · Attendance recorded</p></div><div class="notice"><b>3 December 2026 · Mathematics</b><p>Senior 2 East · Attendance recorded</p></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-exams">
+  <div class="view-header"><div><h1>Exams & Performance</h1><p>Review upcoming examinations and student results in your subjects.</p></div></div>
+  <div class="panel"><div class="panel-head"><div><h2>Upcoming examinations</h2><span class="subtle">Examinations for your allocated subjects and classes</span></div></div><div class="table-wrap"><table class="table"><thead><tr><th>EXAMINATION</th><th>SUBJECT</th><th>CLASS</th><th>DATE</th><th>STATUS</th></tr></thead><tbody>
+    <tr><td><b>Beginning of Term Exam</b></td><td>Mathematics</td><td>Senior 2 East</td><td>12 Dec 2026</td><td><span class="pill orange-pill">Upcoming</span></td></tr>
+    <tr><td><b>Mock Examination</b></td><td>Physics</td><td>Senior 4 East</td><td>16 Dec 2026</td><td><span class="pill orange-pill">Upcoming</span></td></tr>
+    <tr><td><b>End of Term Examination</b></td><td>Mathematics</td><td>Senior 3 West</td><td>19 Dec 2026</td><td><span class="pill orange-pill">Upcoming</span></td></tr>
+  </tbody></table></div></div>
+  <div class="panel"><div class="panel-head"><div><h2>Student performance</h2><span class="subtle">Performance in your subject for the selected class</span></div></div>
+    <div class="toolbar"><select id="performanceClass"><option>Senior 2</option><option>Senior 3</option><option>Senior 4</option><option>Senior 4 West</option></select><select id="performanceSubject"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Computer Studies</option></select><select><option>Beginning of Term Exam</option><option>Mid-Term Exam</option><option>End of Term Exam</option></select></div>
+    <div class="grid stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px"><div class="stat"><div><strong>68%</strong><span>Class average</span></div></div><div class="stat"><div><strong>82%</strong><span>Highest mark</span></div></div><div class="stat"><div><strong>56%</strong><span>Lowest mark</span></div></div></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>STUDENT</th><th>MARK</th><th>PERFORMANCE</th></tr></thead><tbody><tr><td><b>Michael Ssenyonjo</b></td><td>78%</td><td><span class="pill green-pill">Good</span></td></tr><tr><td><b>Mary Namusisi</b></td><td>65%</td><td><span class="pill blue-pill">Average</span></td></tr><tr><td><b>David Kato</b></td><td>82%</td><td><span class="pill green-pill">Good</span></td></tr><tr><td><b>Sarah Nakato</b></td><td>56%</td><td><span class="pill orange-pill">Needs support</span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="view" id="view-marks">
+  <div class="view-header"><div><h1>Enter Marks</h1><p>Record examination marks for students in your assigned classes and subjects.</p></div></div>
+  <div class="panel"><div class="form-grid">
+    <div class="form-group"><label>EXAMINATION</label><select id="markExam"><option>Beginning of Term Exam</option><option>Mid-Term Exam</option><option>End of Term Exam</option><option>Mock Examination</option></select></div>
+    <div class="form-group"><label>CLASS</label><select id="markClass"><option>Senior 2</option><option>Senior 3</option><option>Senior 4</option><option>Senior 4 West</option></select></div>
+    <div class="form-group"><label>SUBJECT</label><select id="markSubject"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Computer Studies</option></select></div>
+    <div class="form-group"><label>MAXIMUM MARKS</label><input class="field" id="maxMarks" type="number" min="1" value="100"></div>
+  </div></div>
+  <div class="panel"><div class="toolbar"><input class="field" id="markStudentSearch" type="search" placeholder="Search student by name" aria-label="Search student by name"></div><div class="panel-head"><div><h2>Student marks</h2><span class="subtle">Enter a mark for each student. Leave blank if not yet entered.</span></div><span class="pill blue-pill">Class list</span></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>STUDENT</th><th>MARK</th></tr></thead><tbody id="marksRows"></tbody></table></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:10px"><span class="subtle" id="marksProgress">0 of 5 marks entered</span><button class="btn btn-primary" onclick="saveMarks()">Save marks</button></div>
+  </div>
+  <div class="reminder"><div class="bell">ⓘ</div><div><b>Marks entry</b><p>Enter marks for the selected examination and class. Check each mark before saving.</p></div></div>
+</section>
+
+<section class="view" id="view-notices">
+  <div class="view-header"><div><h1>Teachers' Notice Board</h1><p>Official notices and information shared by school administration.</p></div></div>
+  <div id="noticeList" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <article class="note-card"><span class="pill orange-pill">New notice</span><h3 style="font-size:12px;margin:10px 0 3px">Staff Meeting</h3><small>Head Teacher · 5 December 2026</small><p>All teaching staff are requested to attend the scheduled staff meeting. Please check with the administration for meeting arrangements.</p><button class="btn btn-outline" onclick="markRead(this)">Mark as read</button></article>
+    <article class="note-card"><span class="pill orange-pill">New notice</span><h3 style="font-size:12px;margin:10px 0 3px">Submission of Examination Marks</h3><small>Director of Studies · 4 December 2026</small><p>All teachers should ensure that examination marks are submitted within the stipulated school deadline.</p><button class="btn btn-outline" onclick="markRead(this)">Mark as read</button></article>
+    <article class="note-card"><span class="pill gray-pill">Notice</span><h3 style="font-size:12px;margin:10px 0 3px">Updated Teaching Timetable</h3><small>Academic Office · 2 December 2026</small><p>Teachers are advised to review their assigned teaching periods and classes.</p><button class="btn btn-outline" onclick="markRead(this)">Mark as read</button></article>
+  </div>
+</section>
+
+<section class="view" id="view-notes">
+  <div class="view-header"><div><h1>Personal Notes</h1><p>Write and pin private reminders for your teaching activities.</p></div></div>
+  <div class="panel"><h2 class="section-title" style="margin-bottom:12px">Write a note</h2><textarea id="newNote" rows="4" placeholder="Write something you need to remember..."></textarea><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-primary" onclick="addNote()">＋ Pin note</button></div></div>
+  <div class="panel"><div class="panel-head"><div><h2>Pinned notes</h2><span class="subtle">Your personal reminders</span></div><span class="pill orange-pill" id="noteCount">2 notes</span></div><div id="notesList" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div></div>
+</section>
+</div>
+</main>
+<nav class="mobile-nav">
+ <button class="active" data-view="dashboard"><span>⌂</span>Home</button><button data-view="timetable"><span>▦</span>Timetable</button><button data-view="subjects"><span>▤</span>Subjects</button><button data-view="classes"><span>♙</span>Classes</button><button data-view="notes"><span>♧</span>Notes</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const titles={dashboard:'Dashboard',timetable:'My Timetable',lessonqr:'Lesson QR Check-in',subjects:'Subjects & Topics',classes:'My Classes',exams:'Exams & Performance',marks:'Enter Marks',notices:'Notice Board',notes:'Personal Notes'};
+function navigate(name){
+ if(name!=='lessonqr'&&typeof stopQrCamera==='function')stopQrCamera();
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+ document.getElementById('view-'+name).classList.add('active');
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+ document.getElementById('topTitle').textContent=titles[name];
+ document.getElementById('sidebar').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+document.addEventListener('click',e=>{const sb=document.getElementById('sidebar');if(sb.classList.contains('open')&&!sb.contains(e.target)&&!e.target.closest('#menuToggle'))sb.classList.remove('open')});
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+const topics={
+ 'Mathematics':['Introduction and basic concepts','Algebra and equations','Geometry and measurements','Number systems'],
+ 'Physics':['Measurement','Force and motion','Work, energy and power','Heat and temperature'],
+ 'Chemistry':['Introduction to chemistry','Elements and compounds','Separation of mixtures','Acids, bases and salts'],
+ 'Computer Studies':['Introduction to computers','Computer hardware','Operating systems','Word processing']
+};
+let topicState={'Mathematics':[true,false,false,true],'Physics':[true,true,false,false],'Chemistry':[true,true,true,false],'Computer Studies':[true,false,false,false]};
+function addTopic(){const input=document.getElementById('newTopicInput'),value=input.value.trim(),subject=document.getElementById('subjectSelect').value;if(!value){toast('Enter a topic first.');return}if(topics[subject].some(t=>t.toLowerCase()===value.toLowerCase())){toast('That topic already exists.');return}topics[subject].push(value);topicState[subject].push(false);input.value='';renderTopics();toast('Topic added to the subject topic list.')}
+function renderTopics(){
+ const s=document.getElementById('subjectSelect').value,items=topics[s],states=topicState[s];
+ document.getElementById('topicHeading').textContent=s+' syllabus';
+ const done=states.filter(Boolean).length;
+ document.getElementById('topicSummary').textContent=`${done} of ${items.length} completed`;
+ document.getElementById('topicProgress').style.width=(done/items.length*100)+'%';
+ document.getElementById('topicList').innerHTML=items.map((t,i)=>`<div class="topic-item ${states[i]?'done':''}"><input type="checkbox" ${states[i]?'checked':''} aria-label="Mark ${t} complete" onchange="toggleTopic(${i},this.checked)"><label>${t}</label><span class="topic-meta">${states[i]?'Completed':'Remaining'}</span></div>`).join('');
+}
+function toggleTopic(i,val){const s=document.getElementById('subjectSelect').value;topicState[s][i]=val;renderTopics();toast('Topic progress updated.')}
+renderTopics();
+const students=[['Michael Ssenyonjo','STU-001'],['Mary Namusisi','STU-002'],['David Kato','STU-003'],['Sarah Nakato','STU-004'],['James Okello','STU-005']];
+let selectedClass='Senior 2 East',attendance=[true,true,false,true,false];
+function selectClass(name){selectedClass=name;document.getElementById('classHeading').textContent=name+' · Student rollcall';document.getElementById('rollcallPanel').scrollIntoView({behavior:'smooth',block:'start'});renderAttendance()}
+function renderAttendance(){document.getElementById('attendanceRows').innerHTML=students.map((s,i)=>`<tr><td><b>${s[0]}</b></td><td><label style="display:flex;align-items:center;gap:7px"><input class="attendance-check" type="checkbox" ${attendance[i]?'checked':''} onchange="attendance[${i}]=this.checked;updateAttendanceSummary()"> ${attendance[i]?'Present':'Absent'}</label></td></tr>`).join('');updateAttendanceSummary()}
+function updateAttendanceSummary(){document.getElementById('attendanceSummary').textContent=`Present: ${attendance.filter(Boolean).length} · Absent: ${attendance.filter(x=>!x).length}`}
+function showHistory(){const b=document.getElementById('historyBox');b.style.display=b.style.display==='none'?'block':'none'}
+function saveRollcall(){const date=document.getElementById('rollDate')?.value||new Date().toISOString().slice(0,10);const record={date,schoolClass:document.getElementById('classHeading')?.textContent||'Class',subject:document.getElementById('rollSubject')?.value||'',attendance:students.map((s,i)=>({name:s[0],present:!!attendance[i]})),savedAt:new Date().toISOString()};let history=[];try{history=JSON.parse(localStorage.getItem('skod-teacher-attendance-history')||'[]')}catch{}history.unshift(record);localStorage.setItem('skod-teacher-attendance-history',JSON.stringify(history.slice(0,100)));const box=document.getElementById('historyBox');if(box){const item=document.createElement('div');item.className='notice';const b=document.createElement('b');b.textContent=new Date(date+'T00:00:00').toLocaleDateString()+' · '+record.subject;const p=document.createElement('p');p.textContent=record.schoolClass+' · '+record.attendance.filter(x=>x.present).length+' present · '+record.attendance.filter(x=>!x.present).length+' absent';item.append(b,p);box.prepend(item)}toast('Attendance saved on this device.')}
+document.getElementById('rollDate').value=new Date().toISOString().slice(0,10);renderAttendance();
+let markValues=['78','65','82','56',''];
+function renderMarks(){document.getElementById('marksRows').innerHTML=students.map((s,i)=>`<tr><td><b>${s[0]}</b></td><td><input class="field mark-input" type="number" min="0" id="mark-${i}" value="${markValues[i]}" placeholder="—" oninput="markValues[${i}]=this.value;updateMarkProgress()"></td></tr>`).join('');updateMarkProgress()}
+function updateMarkProgress(){document.getElementById('marksProgress').textContent=markValues.filter(x=>x!=='').length+' of '+students.length+' marks entered'}
+function saveMarks(){const max=Number(document.getElementById('maxMarks').value);if(!max||max<1){toast('Enter a valid maximum mark.');return}for(const v of markValues){if(v!==''&&(Number(v)<0||Number(v)>max)){toast('A mark is outside the allowed range.');return}}toast('Marks saved for this session.')}
+renderMarks();
+document.getElementById('markStudentSearch')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#marksRows tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));});
+function markRead(btn){btn.textContent='Marked as read';btn.disabled=true;btn.classList.remove('btn-outline');btn.classList.add('btn-soft');btn.parentElement.querySelector('.pill').textContent='Read';btn.parentElement.querySelector('.pill').className='pill green-pill'}
+let notes=['Prepare Senior 2 algebra exercises','Submit Senior 3 examination marks'];
+function renderNotes(){document.getElementById('noteCount').textContent=notes.length+' notes';document.getElementById('notesList').innerHTML=notes.length?notes.map((n,i)=>`<div class="note-card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill orange-pill">📌 Pinned</span><button class="btn btn-danger" style="padding:5px 8px" onclick="deleteNote(${i})">Remove</button></div><p>${escapeHtml(n)}</p><small>Personal reminder</small></div>`).join(''):'<div class="empty">No pinned notes yet. Add a reminder above.</div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addNote(){const el=document.getElementById('newNote'),v=el.value.trim();if(!v){toast('Write a note first.');return}notes.unshift(v);el.value='';renderNotes();toast('Note pinned.')}
+function deleteNote(i){notes.splice(i,1);renderNotes();toast('Note removed.')}
+renderNotes();
+
+let teacherTimetable=[];
+function openTimetableEditor(){const m=document.getElementById('teacherTimetableEditor');m.classList.add('open');m.setAttribute('aria-hidden','false');renderTimetableEntries()}
+function closeTimetableEditor(){const m=document.getElementById('teacherTimetableEditor');m.classList.remove('open');m.setAttribute('aria-hidden','true')}
+function addTimetableEntry(){const day=document.getElementById('ttDay').value,period=document.getElementById('ttPeriod').value.trim(),start=document.getElementById('ttStart').value,end=document.getElementById('ttEnd').value,subject=document.getElementById('ttSubject').value.trim(),cls=document.getElementById('ttClass').value.trim(),room=document.getElementById('ttRoom').value.trim();if(!period||!start||!end||!subject||!cls){toast('Complete period, time, subject and class details.');return}if(end<=start){toast('End time must be later than start time.');return}teacherTimetable.push({day,period,start,end,subject,cls,room});renderTimetableEntries();toast('Timetable period added.')}
+function renderTimetableEntries(){const el=document.getElementById('ttEntries');if(!el)return;el.innerHTML=teacherTimetable.map((x,i)=>`<article><b>${x.day} · ${x.period}</b><p>${x.start}–${x.end} · ${escapeHtml(x.subject)} · ${escapeHtml(x.cls)} ${escapeHtml(x.room)}</p><button class="btn btn-danger" onclick="removeTimetableEntry(${i})">Remove</button></article>`).join('')||'<p>No custom periods added yet.</p>'}
+function removeTimetableEntry(i){if(!confirm('Remove this timetable period?'))return;teacherTimetable.splice(i,1);renderTimetableEntries()}
+</script>
+<script src="../../shared/skod-shared.js">/* Secure classroom QR check-in: live camera + GPS + server-side timetable decision.
+   Configure window.SKOD_CONFIG in deployment:
+   { apiBaseUrl: "https://school.example.com", lessonScanPath: "/api/teacher/lesson-scans", maxGpsAccuracyMeters: 100 }
+   The server must authenticate the teacher from the session and determine the lesson/action.
+*/
+const skodConfig={
+ apiBaseUrl:window.SKOD_CONFIG?.apiBaseUrl||'',
+ lessonScanPath:window.SKOD_CONFIG?.lessonScanPath||'/api/teacher/lesson-scans',
+ maxGpsAccuracyMeters:window.SKOD_CONFIG?.maxGpsAccuracyMeters||100
+};
+let qrStream=null,qrDetector=null,qrAnimation=null,qrBusy=false,qrLastValue='',qrLastAt=0,qrIntent='start';
+let lessonRecords=[];
+function setQrMessage(message,isError=false){const el=document.getElementById('qrScanMessage');if(el){el.textContent=message;el.classList.toggle('error',isError)}}
+function setQrStatus(message,kind='gray'){const el=document.getElementById('qrConnectionStatus');if(el){el.textContent=message;el.className=`pill ${kind}-pill`}}
+function stopQrCamera(){if(qrAnimation)cancelAnimationFrame(qrAnimation);qrAnimation=null;if(qrStream){qrStream.getTracks().forEach(track=>track.stop());qrStream=null}const video=document.getElementById('qrVideo');if(video)video.srcObject=null;const wrap=document.getElementById('qrCameraWrap');if(wrap)wrap.hidden=true;const stop=document.getElementById('stopQrScan');if(stop)stop.hidden=true;['startLessonScan','endLessonScan'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false});if(!qrBusy)setQrStatus('Camera off','gray')}
+async function beginQrScan(intent='start'){
+ if(qrBusy)return;qrIntent=intent;
+ if(!window.isSecureContext){setQrMessage('Camera and GPS require a secure HTTPS connection (or localhost).',true);toast('Open Skod over HTTPS to use camera check-in.');return}
+ if(!navigator.mediaDevices?.getUserMedia){setQrMessage('This browser cannot access a live camera. Use a supported, up-to-date browser.',true);return}
+ if(!('BarcodeDetector' in window)){setQrMessage('Live QR detection is not supported by this browser. Please use an up-to-date Chrome browser on Android or another browser with BarcodeDetector support.',true);return}
+ try{
+  const detector=await BarcodeDetector.getSupportedFormats();if(!detector.includes('qr_code'))throw new Error('QR scanning is not supported by this camera browser.');
+  qrDetector=new BarcodeDetector({formats:['qr_code']});
+  qrStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+  const video=document.getElementById('qrVideo');video.srcObject=qrStream;await video.play();
+  document.getElementById('qrCameraWrap').hidden=false;['startLessonScan','endLessonScan'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=true});
+  setQrStatus('Camera active','green');setQrMessage('Camera is live. Point it at the QR code mounted in your classroom.');scanQrFrame();
+ }catch(error){stopQrCamera();setQrMessage(error.message||'Camera permission was denied or the camera is unavailable.',true);toast('Unable to start the live camera.')}
+}
+async function scanQrFrame(){
+ if(!qrStream||!qrDetector||qrBusy)return;
+ const video=document.getElementById('qrVideo');
+ try{if(video.readyState>=2){const found=await qrDetector.detect(video);if(found.length){const raw=found[0].rawValue||'';const now=Date.now();if(raw&&!(raw===qrLastValue&&now-qrLastAt<5000)){qrLastValue=raw;qrLastAt=now;stopQrCamera();await verifyLiveScan(raw);return}}}}catch(error){}
+ qrAnimation=requestAnimationFrame(scanQrFrame);
+}
+function getCurrentPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation){reject(new Error('Location services are not available on this device.'));return}navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,maximumAge:0,timeout:15000})})}
+async function verifyLiveScan(qrPayload){
+ if(qrBusy)return;qrBusy=true;setQrStatus('Checking location…','orange');setQrMessage('QR captured from the live camera. Checking your current school location…');
+ const locBadge=document.getElementById('qrLocationBadge'),locStatus=document.getElementById('qrLocationStatus');
+ try{
+  const position=await getCurrentPosition();const {latitude,longitude,accuracy}=position.coords;
+  if(locBadge){locBadge.textContent='GPS acquired';locBadge.className='pill green-pill'}
+  if(locStatus)locStatus.textContent=`Current location captured (accuracy approximately ${Math.round(accuracy)} metres). Verifying school boundary…`;
+  if(accuracy>skodConfig.maxGpsAccuracyMeters){throw new Error(`GPS accuracy is too low (${Math.round(accuracy)}m). Move to a clearer area and scan again.`)}
+  setQrStatus('Checking timetable…','orange');setQrMessage('Location captured. Skod is checking your timetable, classroom and scan time…');
+  const endpoint=(skodConfig.apiBaseUrl||'')+skodConfig.lessonScanPath;
+  const response=await fetch(endpoint,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({qrPayload,latitude,longitude,accuracyMeters:accuracy,scannedAt:new Date().toISOString(),source:'live_camera',requestedAction:qrIntent})});
+  let result={};try{result=await response.json()}catch(e){}
+  if(!response.ok||result.success===false){throw new Error(result.message||`The school system could not verify this scan (HTTP ${response.status}).`)}
+  if(!result.lesson||!result.action)throw new Error('The server response did not include a confirmed lesson and action. No attendance event was recorded on this screen.');
+  renderConfirmedLesson(result);setQrStatus('Verified','green');setQrMessage(result.message||`Lesson ${result.action==='start'?'started':'ended'} successfully.`);toast(result.message||'Lesson scan verified.');
+  if(locStatus)locStatus.textContent='The school system accepted your location check.';
+  if(locBadge){locBadge.textContent='In school boundary';locBadge.className='pill green-pill'}
+  if(Array.isArray(result.recentEvents)){lessonRecords=result.recentEvents;renderLessonQrHistory()}
+ }catch(error){setQrStatus('Not verified','red');setQrMessage(error.message||'Scan could not be verified. Please try again.',true);if(locBadge){locBadge.textContent='Not verified';locBadge.className='pill red-pill'}if(locStatus)locStatus.textContent='Location or timetable verification did not complete. No lesson event was confirmed.';toast(error.message||'Lesson scan failed.')}
+ finally{qrBusy=false;['startLessonScan','endLessonScan'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false})}
+}
+function renderConfirmedLesson(result){
+ const box=document.getElementById('lessonLiveStatus'),lesson=result.lesson,started=result.action==='start';
+ box.className=`lesson-live-status ${started?'is-active':'is-complete'}`;
+ const time=started?(lesson.startedAt||result.recordedAt):(lesson.endedAt||result.recordedAt);
+ const label=started?'Lesson started':'Lesson completed';
+ const detail=[lesson.className,lesson.subject,lesson.period].filter(Boolean).join(' · ');
+ const duration=lesson.durationMinutes!=null?` · Duration: ${lesson.durationMinutes} minutes`:'';
+ box.innerHTML=`<span class="status-indicator"></span><div><b>${label}${lesson.className?' · '+escapeHtml(lesson.className):''}</b><p>${escapeHtml(detail)}${time?' · '+(started?'Started ':'Ended ')+new Date(time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):''}${duration}</p></div>`;
+}
+function renderLessonQrHistory(){const el=document.getElementById('lessonScanHistory');if(!el)return;el.innerHTML=lessonRecords.length?lessonRecords.slice(-8).reverse().map(r=>`<div class="scan-history-row"><div><b>${escapeHtml([r.className,r.subject].filter(Boolean).join(' · ')||'Lesson')}</b><small>${r.timestamp?new Date(r.timestamp).toLocaleString():''}</small></div><span class="pill ${r.action==='start'?'green-pill':'gray-pill'}">${r.action==='start'?'Started':'Ended'}</span></div>`).join(''):'<div class="empty">No confirmed lesson scans loaded.</div>'}
+setQrStatus('Camera off','gray');
+
+
+</script>
+<div id="teacherTimetableEditor" class="skod-modal" aria-hidden="true"><div class="skod-modal-shade" onclick="closeTimetableEditor()"></div><section class="skod-modal-card"><header><b>Edit my timetable</b><button type="button" onclick="closeTimetableEditor()">✕</button></header><p>Set the day, period, time, subject, class/stream and room. Leave days without lessons blank.</p><div class="form-grid"><div class="form-group"><label>Day</label><select id="ttDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="form-group"><label>Period</label><input class="field" id="ttPeriod" placeholder="Period 1"></div><div class="form-group"><label>Start time</label><input class="field" id="ttStart" type="time"></div><div class="form-group"><label>End time</label><input class="field" id="ttEnd" type="time"></div><div class="form-group"><label>Subject</label><input class="field" id="ttSubject"></div><div class="form-group"><label>Class / stream</label><input class="field" id="ttClass"></div><div class="form-group"><label>Room</label><input class="field" id="ttRoom"></div></div><button class="btn btn-primary" type="button" onclick="addTimetableEntry()">Add period</button><div id="ttEntries" class="skod-comment-list"></div></section></div>
+
+
+
+
+</body>
+</html>

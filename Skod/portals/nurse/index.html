@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skod | School Health</title>
+<link rel="stylesheet" href="../../shared/skod-shared.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-side"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button><a class="brand" href="../../index.html" aria-label="Skod home"><span class="wordmark"><b>S</b><i>k</i><b>o</b><em>d</em></span></a><span class="portal-divider"></span><span class="portal-name">School Health</span></div>
+  <div class="top-actions"><span class="today" id="today"></span><div class="user-chip"><span class="avatar">N</span><span><strong>Nurse account</strong><small>School health team</small></span></div></div>
+</header>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-caption">WORKSPACE</div>
+    <button class="nav active" data-view="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+    <button class="nav" data-view="visit"><span class="nav-icon">＋</span><span>Student visit</span></button>
+    <button class="nav" data-view="profiles"><span class="nav-icon">♙</span><span>Sickbay profiles</span></button>
+    <button class="nav" data-view="handover"><span class="nav-icon">☷</span><span>Shift handover</span></button>
+    <div class="sidebar-foot"><div class="shift-indicator"><span class="live-dot"></span><span><strong>Shared sickbay</strong><small>Sickbay records</small></span></div><a href="../../home/school.html" class="exit-link">← School portal</a></div>
+  </aside>
+  <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close navigation"></button>
+  <main class="main-content">
+    <section class="view active" id="overview">
+      <div class="page-heading"><div><div class="eyebrow">SCHOOL HEALTH</div><h1>Good day, Nurse</h1><p>Student health records and follow-ups.</p></div><button class="primary-btn" data-go="visit">＋ Record student visit</button></div>
+      <div class="summary-grid">
+        <article class="summary-card attention-card"><div class="summary-top"><span>Needs attention</span><span class="summary-symbol">!</span></div><strong id="attentionCount">0</strong><small>Follow-up required</small></article>
+        <article class="summary-card active-card"><div class="summary-top"><span>Ongoing treatments</span><span class="summary-symbol">◷</span></div><strong id="ongoingCount">0</strong><small>Active sickbay records</small></article>
+        <article class="summary-card completed-card"><div class="summary-top"><span>Completed today</span><span class="summary-symbol">✓</span></div><strong id="completedCount">0</strong><small>Completed doses</small></article>
+      </div>
+      <div class="overview-grid">
+        <section class="panel search-panel"><div class="panel-heading"><div><h2>Find a student</h2><p>Search registered students.</p></div><span class="panel-icon">⌕</span></div>
+          <div class="search-wrap"><span>⌕</span><input id="quickSearch" type="search" placeholder="Name, student number or class" autocomplete="off"></div>
+          <div class="filter-row"><label class="check-label"><input type="checkbox" id="quickActive"> Ongoing treatment only</label><span id="quickResultCount" class="muted-text">Search to begin</span></div>
+          <div id="quickResults" class="student-results"><div class="empty-state"><span class="empty-icon">⌕</span><strong>Search for a student</strong><p>Student records are already registered by the school.</p></div></div>
+        </section>
+        <section class="panel attention-panel"><div class="panel-heading"><div><h2>Follow-up queue</h2><p>Students needing follow-up.</p></div><button class="text-btn" data-go="profiles">View profiles →</button></div><div id="attentionQueue" class="queue-list"></div></section>
+        <section class="panel recent-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Latest sickbay updates.</p></div><button class="text-btn" data-go="handover">Open handover →</button></div><div id="recentActivity" class="timeline compact"></div></section>
+      </div>
+    </section>
+
+    <section class="view" id="visit">
+      <div class="page-heading"><div><div class="eyebrow">STUDENT CARE</div><h1>Student visit</h1><p>Select a student and record sickness and expected visits.</p></div><button class="secondary-btn" data-go="overview">← Overview</button></div>
+      <div class="visit-layout">
+        <section class="panel student-picker"><div class="step-heading"><span class="step-number">1</span><div><h2>Select student</h2><p>Search name, number or class.</p></div></div>
+          <div class="search-wrap"><span>⌕</span><input id="visitSearch" type="search" placeholder="Search registered students" autocomplete="off"></div>
+          <div class="filter-row filter-below"><label class="check-label"><input type="checkbox" id="visitActive"> Ongoing records only</label><span id="visitCount" class="muted-text">Search to begin</span></div>
+          <div id="visitResults" class="student-results"><div class="empty-state small-empty"><strong>Choose a student</strong><p>Search to display matching student records.</p></div></div>
+        </section>
+        <section class="visit-workspace" id="visitWorkspace">
+          <div class="panel workspace-empty" id="visitEmpty"><span class="empty-icon large">♙</span><h2>No student selected</h2><p>Select a student to open their sickbay record.</p></div>
+          <div id="visitContent" hidden>
+            <section class="panel selected-student" id="selectedStudent"></section>
+            <section class="panel treatment-panel"><div class="section-title"><div class="step-heading"><span class="step-number">2</span><div><h2>Current treatment</h2><p>Current records.</p></div></div></div><div id="currentTreatments"></div></section>
+            <section class="panel new-record-panel"><div class="step-heading"><span class="step-number">3</span><div><h2>Record sickness</h2><p>Select sickness or symptoms.</p></div></div>
+              <div class="form-field"><label class="field-label">Symptoms or conditions</label><div class="symptom-grid" id="symptomChoices"></div><div class="other-input" id="otherWrap" hidden><label class="field-label" for="otherCondition">Specify other condition</label><input id="otherCondition" type="text" maxlength="100" placeholder="Enter condition"></div></div>
+              <div class="form-grid"><div class="form-field"><label class="field-label" for="plannedVisits">Expected number of visits</label><input id="plannedVisits" type="number" min="1" max="30" step="1" placeholder="e.g. 2"><small>Progress updates each time a visit is recorded.</small></div><div class="form-field"><label class="field-label" for="nextVisit">Expected return time</label><select id="nextVisit"><option value="">Select school-time event</option><option>Before lessons</option><option>At break</option><option>After break</option><option>At lunch</option><option>After lunch</option><option>After lessons</option><option>During evening prep</option><option>After evening prep</option></select></div></div>
+              <div class="form-actions"><button class="primary-btn" id="saveVisit">Save sickness</button></div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="profiles">
+      <div class="page-heading"><div><div class="eyebrow">STUDENT RECORDS</div><h1>Sickbay profiles</h1><p>Student sickbay records.</p></div></div>
+      <section class="panel"><div class="profile-toolbar"><div class="search-wrap"><span>⌕</span><input id="profileSearch" type="search" placeholder="Search name, student number or class"></div><select id="profileStatus" aria-label="Filter profiles"><option value="all">All records</option><option value="active">Ongoing</option><option value="attention">Needs attention</option><option value="completed">Completed</option><option value="dormant">Dormant</option></select></div><div id="profileTable"></div></section>
+    </section>
+
+    <section class="view" id="handover">
+      <div class="page-heading"><div><div class="eyebrow">NURSE TEAM</div><h1>Shift handover</h1><p>Updates for the next nurse.</p></div></div>
+      <div class="handover-grid"><section class="panel"><div class="panel-heading"><div><h2>Handover note</h2><p>Information for the next shift.</p></div></div><form id="handoverForm"><div class="form-field"><label class="field-label" for="handoverType">Update type</label><select id="handoverType"><option>General handover</option><option>Student follow-up</option><option>Supply / sickbay issue</option><option>Important reminder</option></select></div><div class="form-field"><label class="field-label" for="handoverText">Handover details</label><textarea id="handoverText" rows="5" maxlength="1000" placeholder="Write the information the next nurse needs to know" required></textarea></div><div class="form-actions"><button class="primary-btn" type="submit">Save handover note</button></div></form></section>
+      <section class="panel"><div class="panel-heading"><div><h2>Shift activity</h2><p>Visits and handover notes.</p></div></div><div id="handoverTimeline" class="timeline"></div></section></div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><h2 id="modalTitle">Student sickbay profile</h2><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><div id="modalContent"></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script><script src="../../shared/skod-shared.js"></script>
+</body></html>
